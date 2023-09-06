@@ -1,5 +1,6 @@
 import 'package:deep_link/comfirm.dart';
 import 'package:deep_link/pin_screen.dart';
+import 'package:deep_link/web_widget/web_confrim.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_strategy/url_strategy.dart';
@@ -34,7 +35,7 @@ final router=GoRouter(
    routes: [
      GoRoute(
        path: '/',
-       builder: (_, state) => ConfirmScreen(),
+       builder: (_, state) => const WebConfirm(),
        routes: [
          GoRoute(
            path: 'pin',

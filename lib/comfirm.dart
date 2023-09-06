@@ -83,18 +83,21 @@ class ConfirmScreen extends StatelessWidget {
                     padding: const  EdgeInsets.only(left: 10,right: 10),
                     child:  Align(
                       alignment: Alignment.centerLeft,
-                      child:  Text("Select account",style: TextStyle(color: CONST.fontColor),)
+                      child:  Text("Select account",style: TextStyle(color: CONST.fontColor,fontWeight: FontWeight.w500),)
                       ),
                   ),
                   Padding(
                     padding:  const EdgeInsets.only(left: 10,right: 10,top: 8.0),
-                    child:  TextField(
-                      readOnly: true,
-                      textAlign: TextAlign.end,
-                      controller: _controller,
-                      decoration: const InputDecoration(
-                        border: OutlineInputBorder(),
-                        
+                    child:  SizedBox(
+                      height: 50,
+                      child: TextField(
+                        readOnly: true,
+                        textAlign: TextAlign.end,
+                        controller: _controller,
+                        decoration: const InputDecoration(
+                          border: OutlineInputBorder(),
+                          
+                        ),
                       ),
                     ),
                   ),
@@ -104,7 +107,7 @@ class ConfirmScreen extends StatelessWidget {
                    child:  Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(" Original Amount ",style: TextStyle(color: CONST.fontColor),),
+                        Text("Original Amount ",style: TextStyle(color: CONST.fontColor,fontWeight: FontWeight.w500),),
                         Text("20000",style: TextStyle(color: CONST.fontColor))
                       ],
                     ),
@@ -115,19 +118,19 @@ class ConfirmScreen extends StatelessWidget {
                     child:  Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text("Convinien Fee",style: TextStyle(color: CONST.fontColor)),
+                        Text("Convinien Fee",style: TextStyle(color: CONST.fontColor,fontWeight: FontWeight.w500)),
                         Text("800",style: TextStyle(color: CONST.fontColor))
                       ],
                     ),
                   ),
                 const SizedBox(height: 10,),
-                const Divider(),
+                const Divider(thickness: 1,),
                   Padding(
                     padding: const EdgeInsets.only(left: 10,right: 10),
                     child:  Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text("Total Amount",style: TextStyle(color: CONST.fontColor)),
+                        Text("Total Amount",style: TextStyle(color: CONST.fontColor,fontWeight: FontWeight.w500)),
                         Text("20800",style: TextStyle(color: CONST.fontColor))
                       ],
                     ),
@@ -138,23 +141,22 @@ class ConfirmScreen extends StatelessWidget {
           ),
        
           Padding(
-            padding: const EdgeInsets.only(left: 10,right: 10),
+            padding: const EdgeInsets.only(left: 10,right: 10,bottom: 10),
             child: SafeArea(
-              child: ElevatedButton(
-                style: ButtonStyle(
-                  elevation:const MaterialStatePropertyAll(0),
-                  backgroundColor: MaterialStatePropertyAll(CONST.backColor)
-                ),
-                onPressed: () {
+              child: GestureDetector(
+                onTap: () {
                   Navigator.push(context, MaterialPageRoute(builder: (context)=> PinScreen()));
                 },
                 child: Container(
+                  height: 50,
                   alignment: Alignment.center,
                   width: MediaQuery.sizeOf(context).width,
                   padding: const EdgeInsets.only(left: 20, right: 20),
                   decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(20)),
-                  child: Text("Confirm",style: TextStyle(color: CONST.white),),
+                      borderRadius: BorderRadius.circular(5),
+                      color: CONST.backColor,
+                      ),  
+                  child: Text("CONFIRM",style: TextStyle(color: CONST.white,fontSize: 16),),
                 ))
               ),
           )

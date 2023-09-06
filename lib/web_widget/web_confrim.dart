@@ -1,0 +1,136 @@
+import 'package:deep_link/const.dart';
+import 'package:deep_link/web_widget/web_confirm_with_otp.dart';
+import 'package:flutter/material.dart';
+
+class WebConfirm extends StatelessWidget {
+  const WebConfirm({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return  Scaffold(
+      appBar: AppBar(
+        elevation: 0,
+        backgroundColor: CONST.backColor,
+        centerTitle: false,
+        title:  Text("Bank Name",style: TextStyle(color: CONST.white),),
+      ),
+      body: Container(
+        color: CONST.backColor,
+        alignment: Alignment.center,
+        padding: const EdgeInsets.only(top: 20,bottom: 40,right: 80,left: 80),
+        child: Container(
+          decoration: BoxDecoration(
+               color: CONST.white,
+               borderRadius: BorderRadius.circular(5)
+          ),
+         
+          child: Padding(
+            padding: const EdgeInsets.only(top: 20,bottom: 20),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                Column(
+                  children: [
+                    Row(
+                      children: [
+                        Image.asset("asset/shop.png",height: 40,width: 40,),
+                        const SizedBox(width: 10,),
+                        const Text("Shop Name")
+                      ],
+                    ),
+                     Expanded(
+                      child:  Container(
+                        alignment: Alignment.center,  
+                        child: const Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text("Amount to pay",style: TextStyle(fontSize: 18),),
+                             SizedBox(height: 10,),
+                             Text("105,800 KHR",style: TextStyle(fontSize: 28),)
+                          ],
+                        ),
+                      ),
+                    ),
+                    Container(
+                      width: MediaQuery.sizeOf(context).width*0.3,
+                      decoration: BoxDecoration(
+                        color: CONST.backColor,
+                        borderRadius: BorderRadius.circular(5)
+                      ),
+                      padding:const EdgeInsets.all(20),
+                      child: Column(
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text("Original amount",style: TextStyle(color: CONST.white),),
+                              Text("105,800 KHR",style: TextStyle(color: CONST.white),)
+                            ],
+                          ),
+                          const SizedBox(height: 10,),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text("Convinience fee",style: TextStyle(color: CONST.white),),
+                              Text("800 KHR",style: TextStyle(color: CONST.white),)
+                            ],
+                          ),
+                          const SizedBox(height: 10,),
+                          const Divider(thickness: 1,),
+                          const SizedBox(height: 10,),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text("Convinience fee",style: TextStyle(color: CONST.white),),
+                              Text("800 KHR",style: TextStyle(color: CONST.white),)
+                            ],
+                          ),
+          
+                        ],
+                      )
+                      
+                    )
+                  ],
+                ),
+                const VerticalDivider(
+                  thickness: 1,
+                ),
+                Column(
+                  children: [
+                    const Text("Bank Account",style: TextStyle(fontSize: 22),),
+                    const SizedBox(height: 20,),
+                    SizedBox(
+                      height: 50,
+                      width: MediaQuery.sizeOf(context).width*0.3,
+                      child: TextFormField(
+                        decoration:const InputDecoration(
+                          border: OutlineInputBorder(),
+                          hintText: "Enter bank account"
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height:10 ,),
+                    GestureDetector(
+                      onTap: (){
+                        Navigator.push(context, MaterialPageRoute(builder: (context)=>const WebConfrimWithOTP()));
+                      },
+                      child: Container(
+                        alignment: Alignment.center,
+                        width: MediaQuery.sizeOf(context).width*0.3,
+                        height: 50,
+                        decoration: BoxDecoration(
+                          color: CONST.backColor
+                        ),
+                        child: Text("Continue",style: TextStyle(color: CONST.white),),
+                      ),
+                    )
+                  ],
+                )
+              ],
+            ),
+          ),
+        ),
+      )
+    );
+  }
+}

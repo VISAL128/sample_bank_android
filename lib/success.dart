@@ -18,16 +18,18 @@ class SuccessScreen extends StatelessWidget {
               child: Column(
                 children: [
                 Image.asset("asset/check.png",width: 80,height: 80,),
-                const SizedBox(height: 10,),
+                const SizedBox(height: 20,),
                 Text("Success",style: TextStyle(color: CONST.white),),
                 const SizedBox(height: 10,),
                 Text("Thank you for your payment",style: TextStyle(color: CONST.white),),
+                const SizedBox(height: 10,),
                 Padding(
                   padding: const EdgeInsets.all(10.0),
                   child: Container(
                     padding:const EdgeInsets.all(10),
                     alignment: Alignment.center,
                     decoration:  BoxDecoration(
+                      borderRadius: BorderRadius.circular(5),
                       color: CONST.white
                     ),
                     child:  Column(
@@ -83,17 +85,26 @@ class SuccessScreen extends StatelessWidget {
             ),
                 ],
               )),
-            SafeArea(
-              child: Container(
-                width: MediaQuery.sizeOf(context).width,
-                padding: const EdgeInsets.only(left: 10,right: 10),
-                child: ElevatedButton(
-                  style: ButtonStyle(
-                    backgroundColor: MaterialStatePropertyAll(CONST.backColor)
-                  ),
-                  onPressed: ()=>{
-                  exit(0)
-                }, child: const Text("DONE"))))
+            Padding(
+            padding: const EdgeInsets.only(left: 10,right: 10,bottom: 10),
+            child: SafeArea(
+              child: GestureDetector(
+                onTap: () {
+                 exit(0);
+                },
+                child: Container(
+                  height: 50,
+                  alignment: Alignment.center,
+                  width: MediaQuery.sizeOf(context).width,
+                  padding: const EdgeInsets.only(left: 20, right: 20),
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(5),
+                      color: CONST.white,
+                      ),  
+                  child: Text("DONE",style: TextStyle(color: CONST.fontColor,fontSize: 16),),
+                ))
+              ),
+          )
         ]),
       ),
     );
