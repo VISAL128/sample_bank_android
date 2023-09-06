@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "905969851427",
+    "project_id": "deeplinktest-3a304",
+    "storage_bucket": "deeplinktest-3a304.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:905969851427:android:968ba3bd33342bd31f6596",
+        "android_client_info": {
+          "package_name": "com.example.deep_link"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "905969851427-247bqpl2aek2suj9gg582m1jlmn2oi5e.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAD3Kb_bp_xEU6L8DPcA_L3UQaeVpOUkeA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "905969851427-247bqpl2aek2suj9gg582m1jlmn2oi5e.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
