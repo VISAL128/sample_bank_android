@@ -1,6 +1,7 @@
 import 'package:deep_link/const.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
 
 class WebConfrimWithOTP extends StatelessWidget {
   const WebConfrimWithOTP({super.key});
@@ -9,6 +10,7 @@ class WebConfrimWithOTP extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         elevation: 0,
         backgroundColor: CONST.backColor,
         centerTitle: false,
@@ -29,68 +31,80 @@ class WebConfrimWithOTP extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                Column(
-                  children: [
-                    Row(
-                      children: [
-                        Image.asset("asset/shop.png",height: 40,width: 40,),
-                        const SizedBox(width: 10,),
-                        const Text("Shop Name")
-                      ],
-                    ),
-                     Expanded(
-                      child:  Container(
-                        alignment: Alignment.center,  
-                        child: const Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text("Amount to pay",style: TextStyle(fontSize: 18),),
-                             SizedBox(height: 10,),
-                             Text("105,800 KHR",style: TextStyle(fontSize: 28),)
-                          ],
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 60),
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          Image.asset("asset/shop.png",height: 40,width: 40,),
+                          const SizedBox(width: 10,),
+                          const Text("Shop Name",style: TextStyle(fontSize: 18),)
+                        ],
+                      ),
+                       Expanded(
+                        child:  Container(
+                          alignment: Alignment.center,  
+                          child:  Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Text("Amount to pay",style: TextStyle(fontSize: 18),),
+                              const SizedBox(height: 15,),
+                               RichText(text: TextSpan(
+                                text: '105,800',
+                                style: TextStyle(fontSize: 30,color: CONST.fontColor,fontWeight: FontWeight.bold),
+                                children: [
+                                  TextSpan(
+                                    text: '  KHR',
+                                    style: TextStyle(fontSize: 18,color: CONST.fontColor)
+                                  )
+                                ]
+                              ))
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                    Container(
-                      width: MediaQuery.sizeOf(context).width*0.3,
-                      decoration: BoxDecoration(
-                        color: CONST.backColor,
-                        borderRadius: BorderRadius.circular(5)
-                      ),
-                      padding:const EdgeInsets.all(20),
-                      child: Column(
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text("Original amount",style: TextStyle(color: CONST.white),),
-                              Text("105,800 KHR",style: TextStyle(color: CONST.white),)
-                            ],
-                          ),
-                          const SizedBox(height: 10,),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text("Convinience fee",style: TextStyle(color: CONST.white),),
-                              Text("800 KHR",style: TextStyle(color: CONST.white),)
-                            ],
-                          ),
-                          const SizedBox(height: 10,),
-                          const Divider(thickness: 1,),
-                          const SizedBox(height: 10,),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text("Convinience fee",style: TextStyle(color: CONST.white),),
-                              Text("800 KHR",style: TextStyle(color: CONST.white),)
-                            ],
-                          ),
-          
-                        ],
+                      Container(
+                        width: MediaQuery.sizeOf(context).width*0.3,
+                        decoration: BoxDecoration(
+                          color: CONST.backColor,
+                          borderRadius: BorderRadius.circular(5)
+                        ),
+                        padding:const EdgeInsets.all(20),
+                        child: Column(
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text("Original amount",style: TextStyle(color: CONST.white),),
+                                Text("105,800 KHR",style: TextStyle(color: CONST.white),)
+                              ],
+                            ),
+                            const SizedBox(height: 10,),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text("Convinience fee",style: TextStyle(color: CONST.white),),
+                                Text("800 KHR",style: TextStyle(color: CONST.white),)
+                              ],
+                            ),
+                            const SizedBox(height: 10,),
+                            const Divider(thickness: 1,),
+                            const SizedBox(height: 10,),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text("Total amount",style: TextStyle(color: CONST.white),),
+                                Text("105,800 KHR",style: TextStyle(color: CONST.white),)
+                              ],
+                            ),
+                          
+                          ],
+                        )
+                        
                       )
-                      
-                    )
-                  ],
+                    ],
+                  ),
                 ),
                 const VerticalDivider(
                   thickness: 1,
@@ -121,7 +135,8 @@ class WebConfrimWithOTP extends StatelessWidget {
                             height: 60,
                             child: TextFormField(
                               inputFormatters: [
-                                FilteringTextInputFormatter.digitsOnly
+                                FilteringTextInputFormatter.digitsOnly,
+                                LengthLimitingTextInputFormatter(1)
                               ],
                               textAlign: TextAlign.center,
                               decoration: InputDecoration(
@@ -138,6 +153,29 @@ class WebConfrimWithOTP extends StatelessWidget {
                             width: 60,
                             height: 60,
                             child: TextFormField(
+                              inputFormatters: [
+                                FilteringTextInputFormatter.digitsOnly,
+                                LengthLimitingTextInputFormatter(1)
+                              ],
+                              textAlign: TextAlign.center,
+                              decoration: InputDecoration(
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(5)
+                                ),
+                              ),
+                            )
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(left: 4,right: 4),
+                            child: SizedBox(
+                            width: 60,
+                            height: 60,
+                            child: TextFormField(
+                              inputFormatters: [
+                                FilteringTextInputFormatter.digitsOnly,
+                                LengthLimitingTextInputFormatter(1)
+                              ],
                               textAlign: TextAlign.center,
                               decoration: InputDecoration(
                                 border: OutlineInputBorder(
@@ -153,21 +191,10 @@ class WebConfrimWithOTP extends StatelessWidget {
                             width: 60,
                             height: 60,
                             child: TextFormField(
-                              textAlign: TextAlign.center,
-                              decoration: InputDecoration(
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(5)
-                                )
-                              ),
-                            )
-                            ),
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.only(left: 4,right: 4),
-                            child: SizedBox(
-                            width: 60,
-                            height: 60,
-                            child: TextFormField(
+                              inputFormatters: [
+                                FilteringTextInputFormatter.digitsOnly,
+                                LengthLimitingTextInputFormatter(1)
+                              ],
                               textAlign: TextAlign.center,
                               decoration: InputDecoration(
                                 border: OutlineInputBorder(
@@ -182,7 +209,7 @@ class WebConfrimWithOTP extends StatelessWidget {
 
                     GestureDetector(
                       onTap: (){
-              
+                          context.goNamed('success');
                       },
                       child: Container(
                         alignment: Alignment.center,
