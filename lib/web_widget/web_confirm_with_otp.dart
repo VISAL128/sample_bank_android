@@ -19,7 +19,7 @@ class WebConfrimWithOTP extends StatelessWidget {
       body: Container(
         color: CONST.backColor,
         alignment: Alignment.center,
-        padding: const EdgeInsets.only(top: 20,bottom: 40,right: 80,left: 80),
+        padding:  EdgeInsets.only(top: 20,bottom: 40,right: MediaQuery.sizeOf(context).width*0.1,left: MediaQuery.sizeOf(context).width*0.1),
         child: Container(
           decoration: BoxDecoration(
                color: CONST.white,

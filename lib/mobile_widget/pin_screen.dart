@@ -1,7 +1,7 @@
 
 import 'dart:async';
 import 'package:deep_link/const.dart';
-import 'package:deep_link/success.dart';
+import 'package:deep_link/mobile_widget/success.dart';
 import 'package:flutter/material.dart';
 import 'package:passcode_screen/passcode_screen.dart';
 

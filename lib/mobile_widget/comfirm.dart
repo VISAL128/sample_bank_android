@@ -1,5 +1,5 @@
 import 'package:deep_link/const.dart';
-import 'package:deep_link/pin_screen.dart';
+import 'package:deep_link/mobile_widget/pin_screen.dart';
 import 'package:flutter/material.dart';
 
 class ConfirmScreen extends StatelessWidget {

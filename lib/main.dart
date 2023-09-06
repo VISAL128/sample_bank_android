@@ -1,3 +1,7 @@
+import 'package:deep_link/web_responsive.dart';
+import 'package:deep_link/web_widget/response_web/res_web_confirm.dart';
+import 'package:deep_link/web_widget/response_web/res_web_confirm_with_otp.dart';
+import 'package:deep_link/web_widget/response_web/res_web_success.dart';
 import 'package:deep_link/web_widget/web_confirm_with_otp.dart';
 import 'package:deep_link/web_widget/web_confrim.dart';
 import 'package:deep_link/web_widget/web_success.dart';
@@ -35,7 +39,7 @@ final router=GoRouter(
    routes: [
      GoRoute(
        path: '/',
-       builder: (_, state) => const WebConfirm(),
+       builder: (_, state) => const WebResponsive(),
        routes: [
          GoRoute(
             name: 'confirm',

@@ -1,0 +1,316 @@
+import 'package:deep_link/const.dart';
+import 'package:flutter/material.dart';
+
+class ResWebSuccess extends StatelessWidget {
+  const ResWebSuccess({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        appBar: AppBar(
+          automaticallyImplyLeading: false,
+          elevation: 0,
+          backgroundColor: CONST.backColor,
+          centerTitle: false,
+          title: Text(
+            "Bank Name",
+            style: TextStyle(color: CONST.white),
+          ),
+        ),
+        body: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          child: Container(
+            color: CONST.backColor,
+            alignment: Alignment.center,
+            padding: EdgeInsets.only(
+                top: 20,
+                bottom: 40,
+                right: MediaQuery.sizeOf(context).width * 0.1,
+                left: MediaQuery.sizeOf(context).width * 0.1),
+            child: Container(
+              decoration: BoxDecoration(
+                  color: CONST.white, borderRadius: BorderRadius.circular(5)),
+              child: Padding(
+                padding: const EdgeInsets.only(top: 20, bottom: 20),
+                child: Column(
+                  children: [
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Image.asset(
+                          "asset/shop.png",
+                          height: 40,
+                          width: 40,
+                        ),
+                        const SizedBox(
+                          width: 10,
+                        ),
+                        const Text(
+                          "Shop Name",
+                          style: TextStyle(fontSize: 18),
+                        )
+                      ],
+                    ),
+                    const SizedBox(height: 40,),
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Text(
+                          "Amount to pay",
+                          style: TextStyle(fontSize: 18),
+                        ),
+                        const SizedBox(
+                          height: 15,
+                        ),
+                        RichText(
+                            text: TextSpan(
+                                text: '105,800',
+                                style: TextStyle(
+                                    fontSize: 30,
+                                    color: CONST.fontColor,
+                                    fontWeight: FontWeight.bold),
+                                children: [
+                              TextSpan(
+                                  text: '  KHR',
+                                  style: TextStyle(
+                                      fontSize: 18, color: CONST.fontColor))
+                            ]))
+                      ],
+                    ),
+                    const SizedBox(height: 40,),
+                    Container(
+                        width: MediaQuery.sizeOf(context).width * 0.7,
+                        decoration: BoxDecoration(
+                            color: CONST.backColor,
+                            borderRadius: BorderRadius.circular(5)),
+                        padding: const EdgeInsets.all(20),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  "Original amount",
+                                  style: TextStyle(color: CONST.white),
+                                ),
+                                Text(
+                                  "105,800 KHR",
+                                  style: TextStyle(color: CONST.white),
+                                )
+                              ],
+                            ),
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  "Convinience fee",
+                                  style: TextStyle(color: CONST.white),
+                                ),
+                                Text(
+                                  "800 KHR",
+                                  style: TextStyle(color: CONST.white),
+                                )
+                              ],
+                            ),
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            const Divider(
+                              thickness: 1,
+                            ),
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  "Total amount",
+                                  style: TextStyle(color: CONST.white),
+                                ),
+                                Text(
+                                  "105,800 KHR",
+                                  style: TextStyle(color: CONST.white),
+                                )
+                              ],
+                            ),
+                          ],
+                        )),
+                    SizedBox(
+                      width: MediaQuery.sizeOf(context).width * 0.7,
+                      height: 60,
+                      child: const Divider(
+                        thickness: 1,
+                      ),
+                    ),
+            
+                    
+                    Column(
+                      children: [
+                        Image.asset(
+                          "asset/check.png",
+                          height: 80,
+                          width: 80,
+                        ),
+                        const SizedBox(
+                          height: 20,
+                        ),
+                        Text(
+                          "Success",
+                          style: TextStyle(fontSize: 28, color: CONST.fontColor),
+                        ),
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        Text(
+                          "Thank you for your payment",
+                          style: TextStyle(color: CONST.fontColor),
+                        ),
+                        const SizedBox(
+                          height: 40,
+                        ),
+                        SizedBox(
+                          width: MediaQuery.sizeOf(context).width * 0.7,
+                          height: 20,
+                          child: const Divider(),
+                        ),
+                        SizedBox(
+                          width: MediaQuery.sizeOf(context).width * 0.7,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            mainAxisSize: MainAxisSize.max,
+                            children: [
+                              Text(
+                                "Transaction Date",
+                                style: TextStyle(color: CONST.fontColor),
+                              ),
+                              Text(
+                                "01/08/2023 04:30 PM",
+                                style: TextStyle(color: CONST.fontColor),
+                              )
+                            ],
+                          ),
+                        ),
+                        SizedBox(
+                          width: MediaQuery.sizeOf(context).width * 0.7,
+                          height: 20,
+                          child: const Divider(),
+                        ),
+                        SizedBox(
+                          width: MediaQuery.sizeOf(context).width * 0.7,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            mainAxisSize: MainAxisSize.max,
+                            children: [
+                              Text(
+                                "Reference number",
+                                style: TextStyle(color: CONST.fontColor),
+                              ),
+                              Text(
+                                "8394894894",
+                                style: TextStyle(color: CONST.fontColor),
+                              )
+                            ],
+                          ),
+                        ),
+                        SizedBox(
+                          width: MediaQuery.sizeOf(context).width * 0.7,
+                          height: 20,
+                          child: const Divider(),
+                        ),
+                        SizedBox(
+                          width: MediaQuery.sizeOf(context).width * 0.7,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            mainAxisSize: MainAxisSize.max,
+                            children: [
+                              Text(
+                                "Original amount",
+                                style: TextStyle(color: CONST.fontColor),
+                              ),
+                              Text(
+                                "105,800 KHR",
+                                style: TextStyle(color: CONST.fontColor),
+                              )
+                            ],
+                          ),
+                        ),
+                        SizedBox(
+                          width: MediaQuery.sizeOf(context).width * 0.7,
+                          height: 20,
+                          child: const Divider(),
+                        ),
+                        SizedBox(
+                          width: MediaQuery.sizeOf(context).width * 0.7,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            mainAxisSize: MainAxisSize.max,
+                            children: [
+                              Text(
+                                "Convinience fee",
+                                style: TextStyle(color: CONST.fontColor),
+                              ),
+                              Text(
+                                "800 KHR",
+                                style: TextStyle(color: CONST.fontColor),
+                              )
+                            ],
+                          ),
+                        ),
+                        SizedBox(
+                          width: MediaQuery.sizeOf(context).width * 0.7,
+                          height: 20,
+                          child: const Divider(),
+                        ),
+                        SizedBox(
+                          width: MediaQuery.sizeOf(context).width * 0.7,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            mainAxisSize: MainAxisSize.max,
+                            children: [
+                              Text(
+                                "Total amount",
+                                style: TextStyle(color: CONST.fontColor),
+                              ),
+                              Text(
+                                "105,800 KHR",
+                                style: TextStyle(color: CONST.fontColor),
+                              )
+                            ],
+                          ),
+                        ),
+                        SizedBox(
+                          width: MediaQuery.sizeOf(context).width * 7,
+                          height: 20,
+                          child: const Divider(),
+                        ),
+                        const SizedBox(
+                          height: 40,
+                        ),
+                        GestureDetector(
+                          onTap: () {},
+                          child: Container(
+                            alignment: Alignment.center,
+                            width: MediaQuery.sizeOf(context).width * 0.7,
+                            height: 50,
+                            decoration: BoxDecoration(color: CONST.backColor),
+                            child: Text(
+                              "Done",
+                              style: TextStyle(color: CONST.white),
+                            ),
+                          ),
+                        )
+                      ],
+                    )
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ));
+  }
+}
