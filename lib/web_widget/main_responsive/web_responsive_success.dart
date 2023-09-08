@@ -11,7 +11,7 @@ class WebResponsiveSuccess extends StatelessWidget {
       body: LayoutBuilder(
         builder: (context,constraints){
           if(constraints.maxWidth > 840){ 
-            return const WebSuccess();
+            return  WebSuccess();
           }
           else{
             return const ResWebSuccess();

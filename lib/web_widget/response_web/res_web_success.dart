@@ -55,16 +55,12 @@ class ResWebSuccess extends StatelessWidget {
                     Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Text(
-                          "Amount to pay",
-                          style: TextStyle(fontSize: 18),
-                        ),
                         const SizedBox(
                           height: 15,
                         ),
                         RichText(
                             text: TextSpan(
-                                text: '105,800',
+                                text: '-105,800',
                                 style: TextStyle(
                                     fontSize: 30,
                                     color: CONST.fontColor,
@@ -229,6 +225,28 @@ class ResWebSuccess extends StatelessWidget {
                             mainAxisSize: MainAxisSize.max,
                             children: [
                               Text(
+                                "From account",
+                                style: TextStyle(color: CONST.fontColor),
+                              ),
+                              Text(
+                                "039 398 899",
+                                style: TextStyle(color: CONST.fontColor),
+                              )
+                            ],
+                          ),
+                        ),
+                        SizedBox(
+                          width: MediaQuery.sizeOf(context).width * 0.7,
+                          height: 20,
+                          child: const Divider(),
+                        ),
+                        SizedBox(
+                          width: MediaQuery.sizeOf(context).width * 0.7,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            mainAxisSize: MainAxisSize.max,
+                            children: [
+                              Text(
                                 "Original amount",
                                 style: TextStyle(color: CONST.fontColor),
                               ),
@@ -290,6 +308,27 @@ class ResWebSuccess extends StatelessWidget {
                         ),
                         const SizedBox(
                           height: 40,
+                        ),
+                         Row(
+                          mainAxisSize: MainAxisSize.min,
+                        children: [
+                          IconButton(
+                            onPressed: (){
+      
+                            },
+                           icon: Icon(Icons.file_download_outlined,color: CONST.backColor.withOpacity(0.8),)
+                           ),
+                           const SizedBox(width: 20,),
+                           IconButton(
+                            onPressed: (){
+      
+                            },
+                           icon: Icon(Icons.share_outlined,color: CONST.backColor.withOpacity(0.8),)
+                           ),
+                        ],
+                      ),
+                      const SizedBox(
+                          height: 20,
                         ),
                         GestureDetector(
                           onTap: () {},

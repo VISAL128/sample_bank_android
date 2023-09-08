@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 class ResWebConfirm extends StatelessWidget {
-  const ResWebConfirm({super.key});
+  final _controller=TextEditingController(text: "039 894 788");
 
   @override
   Widget build(BuildContext context) {
@@ -113,9 +113,11 @@ class ResWebConfirm extends StatelessWidget {
                         height: 50,
                         width: MediaQuery.sizeOf(context).width*0.7,
                         child: TextFormField(
+                          readOnly: true,
+                          controller: _controller,
                           decoration:const InputDecoration(
                             border: OutlineInputBorder(),
-                            hintText: "Enter bank account"
+                            
                           ),
                         ),
                       ),

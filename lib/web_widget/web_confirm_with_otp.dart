@@ -42,28 +42,28 @@ class WebConfrimWithOTP extends StatelessWidget {
                           const Text("Shop Name",style: TextStyle(fontSize: 18),)
                         ],
                       ),
-                       Expanded(
-                        child:  Container(
-                          alignment: Alignment.center,  
-                          child:  Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Text("Amount to pay",style: TextStyle(fontSize: 18),),
-                              const SizedBox(height: 15,),
-                               RichText(text: TextSpan(
-                                text: '105,800',
-                                style: TextStyle(fontSize: 30,color: CONST.fontColor,fontWeight: FontWeight.bold),
-                                children: [
-                                  TextSpan(
-                                    text: '  KHR',
-                                    style: TextStyle(fontSize: 18,color: CONST.fontColor)
-                                  )
-                                ]
-                              ))
-                            ],
-                          ),
-                        ),
-                      ),
+                      const SizedBox(height: 40,),
+                       Container(
+                         alignment: Alignment.center,  
+                         child:  Column(
+                           mainAxisSize: MainAxisSize.min,
+                           children: [
+                             const Text("Amount to pay",style: TextStyle(fontSize: 18),),
+                             const SizedBox(height: 15,),
+                              RichText(text: TextSpan(
+                               text: '105,800',
+                               style: TextStyle(fontSize: 30,color: CONST.fontColor,fontWeight: FontWeight.bold),
+                               children: [
+                                 TextSpan(
+                                   text: '  KHR',
+                                   style: TextStyle(fontSize: 18,color: CONST.fontColor)
+                                 )
+                               ]
+                             ))
+                           ],
+                         ),
+                       ),
+                       const SizedBox(height: 50,),
                       Container(
                         width: MediaQuery.sizeOf(context).width*0.3,
                         decoration: BoxDecoration(

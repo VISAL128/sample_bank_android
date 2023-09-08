@@ -11,10 +11,10 @@ class WebResponsive extends StatelessWidget {
       body: LayoutBuilder(
         builder: (context,constraints){
           if(constraints.maxWidth > 840){ 
-            return const WebConfirm();
+            return  WebConfirm();
           }
           else{
-            return const ResWebConfirm();
+            return ResWebConfirm();
           }
         }
         ),
