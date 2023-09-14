@@ -14,7 +14,7 @@ class WebResponsiveSuccess extends StatelessWidget {
             return  WebSuccess();
           }
           else{
-            return const ResWebSuccess();
+            return  ResWebSuccess();
           }
         }
         ),

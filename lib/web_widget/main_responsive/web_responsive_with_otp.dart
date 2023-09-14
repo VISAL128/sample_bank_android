@@ -11,7 +11,7 @@ class WebResponsiveWithOTP extends StatelessWidget {
       body: LayoutBuilder(
         builder: (context,constraints){
           if(constraints.maxWidth > 840){ 
-            return const WebConfrimWithOTP();
+            return  WebConfrimWithOTP();
           }
           else{
             return const ResWebConfirmWithOPT();

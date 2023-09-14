@@ -1,9 +1,9 @@
+import 'package:deep_link/model/new_model_test.dart';
 import 'package:deep_link/web_widget/response_web/res_web_confirm.dart';
 import 'package:deep_link/web_widget/web_confrim.dart';
 import 'package:flutter/material.dart';
 
 class WebResponsive extends StatelessWidget {
-  const WebResponsive({super.key});
 
   @override
   Widget build(BuildContext context) {

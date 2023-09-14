@@ -1,9 +1,14 @@
+import 'dart:typed_data';
+//import 'dart:html' as html;
 import 'package:deep_link/const.dart';
+import 'package:deep_link/screenshot_widget/screenshot.dart';
 import 'package:flutter/material.dart';
+import 'package:screenshot/screenshot.dart';
 
 class ResWebSuccess extends StatelessWidget {
-  const ResWebSuccess({super.key});
+ 
 
+  ScreenshotController screenshotController=ScreenshotController();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -314,17 +319,21 @@ class ResWebSuccess extends StatelessWidget {
                         children: [
                           IconButton(
                             onPressed: (){
-      
+                                screenshotController.captureFromWidget(
+                                  const ScreenShotWidget()
+                                ).then((image){
+                                    saveBytesAsImageFile(image, 'image.png');
+                                });
                             },
                            icon: Icon(Icons.file_download_outlined,color: CONST.backColor.withOpacity(0.8),)
                            ),
-                           const SizedBox(width: 20,),
-                           IconButton(
-                            onPressed: (){
+                          //  const SizedBox(width: 20,),
+                          //  IconButton(
+                          //   onPressed: (){
       
-                            },
-                           icon: Icon(Icons.share_outlined,color: CONST.backColor.withOpacity(0.8),)
-                           ),
+                          //   },
+                          //  icon: Icon(Icons.share_outlined,color: CONST.backColor.withOpacity(0.8),)
+                          //  ),
                         ],
                       ),
                       const SizedBox(
@@ -351,5 +360,14 @@ class ResWebSuccess extends StatelessWidget {
             ),
           ),
         ));
+  }
+  void saveBytesAsImageFile(Uint8List image, String fileName) {
+    // final blob = html.Blob([image]);
+    // final url = html.Url.createObjectUrlFromBlob(blob);
+    // html.AnchorElement(href: url)
+    //   ..target = 'blob'
+    //   ..download = fileName
+    //   ..click();
+    // html.Url.revokeObjectUrl(url);
   }
 }

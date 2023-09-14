@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:deep_link/api/inquiry_request.dart';
 import 'package:deep_link/const.dart';
 import 'package:deep_link/screenshot_widget/screenshot.dart';
 import 'package:flutter/material.dart';
@@ -6,6 +7,7 @@ import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class MobileSuccessScreen extends StatelessWidget {
   ScreenshotController screenshotController = ScreenshotController();
@@ -245,7 +247,8 @@ class MobileSuccessScreen extends StatelessWidget {
 
  Future<dynamic> _getDirectory() async {
     final directory = await getTemporaryDirectory();
-    final file = File('${directory.path}/imagecapture.png');
+    String fileName=DateTime.now().microsecondsSinceEpoch.toString();
+    final file = File('${directory.path}/$fileName.png');
     return file;   
 
 }
@@ -262,11 +265,20 @@ class MobileSuccessScreen extends StatelessWidget {
           label: 'Open', 
           onPressed: (){
             //Open app gallery
-
-
+            openGallery();
           }),
         
         )
     );
+  }
+
+  void openGallery() async{
+    const  galleryUrl = 'content://media/internal/images/media';
+    if (await canLaunchUrl(Uri.parse(galleryUrl))) {
+    await launchUrl(Uri.parse(galleryUrl));
+  } else {
+    // Handle the case where the gallery app cannot be opened.
+    debugPrint('Unable to open the gallery app.');
+  }
   }
 }

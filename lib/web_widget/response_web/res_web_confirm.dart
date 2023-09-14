@@ -9,6 +9,7 @@ class ResWebConfirm extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         elevation: 0,
         backgroundColor: CONST.backColor,
         centerTitle: false,
@@ -124,7 +125,8 @@ class ResWebConfirm extends StatelessWidget {
                       const SizedBox(height:10 ,),
                       GestureDetector(
                         onTap: (){
-                          context.goNamed('confirm');
+                          context.goNamed('confirm',);
+                          
                         },
                         child: Container(
                           alignment: Alignment.center,
