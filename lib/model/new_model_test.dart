@@ -76,7 +76,7 @@ class Balance{
   double totalAmount;
   String currency;
   String paymentToken;
-  List<PayoutAccount> payoutAccounts;
+  //List<PayoutAccount> payoutAccounts;
 
   Balance({
     required this.billAmount,
@@ -85,7 +85,7 @@ class Balance{
     required this.totalAmount,
     required this.currency,
     required this.paymentToken,
-    required this.payoutAccounts
+    //required this.payoutAccounts
     });
 
     factory Balance.fromJson(Map<String,dynamic> json){
@@ -95,8 +95,8 @@ class Balance{
         feeType: json['fee_type'], 
         totalAmount: json['total_amount'], 
         currency: json['currency'], 
-        paymentToken: json['payment_token'],
-        payoutAccounts: (json['payout_accounts'] as List).map((e) => PayoutAccount.fromJson(e)).toList());
+        paymentToken: json['payment_token']);
+        //payoutAccounts: (json['payout_accounts'] as List).map((e) => PayoutAccount.fromJson(e)).toList());
     }
 
 }

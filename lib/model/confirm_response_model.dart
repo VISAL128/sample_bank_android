@@ -1,7 +1,7 @@
 class ConfirmResponseModel{
   String code;
   String message;
-  String messageKh;
+  String? messageKh;
   Data data;
 
   ConfirmResponseModel({required this.code,required this.message,required this.messageKh,required this.data});

@@ -1,5 +1,5 @@
-import 'package:deep_link/api/authorizetoken.dart';
 import 'package:deep_link/api/inquiry_request.dart';
+import 'package:deep_link/api/submit_payment.dart';
 import 'package:deep_link/const.dart';
 import 'package:deep_link/model/inquriy_request_model.dart';
 import 'package:deep_link/model/new_model_test.dart';
@@ -179,9 +179,8 @@ class WebConfirm extends StatelessWidget {
   }
   @override
   Widget build(BuildContext context) {
-    inquiryAsyn();
-    //AuthorizeToken.authorizeToken();
-    //InquiryRequest.requestInquiry();
+    //inquiryAsyn();
+    SubmitPayment.submitPayment();
     return Scaffold(
         appBar: AppBar(
           automaticallyImplyLeading: false,
