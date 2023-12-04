@@ -1,0 +1,23 @@
+<svg width="108" height="108" viewBox="0 0 108 108" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="108" height="108" fill="#F5F5F5"/>
+<rect width="108" height="108" rx="10" fill="url(#paint0_linear_0_1)"/>
+<line x1="12" y1="39" x2="12" y2="68" stroke="#EFF8FB" stroke-width="6"/>
+<line x1="34" y1="39" x2="34" y2="68" stroke="#EFF8FB" stroke-width="6"/>
+<line x1="15" y1="36" x2="31" y2="36" stroke="#EFF8FB" stroke-width="6"/>
+<line x1="9" y1="49.7368" x2="31" y2="49.7368" stroke="#EFF8FB" stroke-width="6"/>
+<line x1="44" y1="39" x2="44" y2="63" stroke="#EFF8FB" stroke-width="6"/>
+<line x1="47" y1="36" x2="69" y2="36" stroke="#EFF8FB" stroke-width="6"/>
+<line x1="66" y1="39" x2="66" y2="54.6316" stroke="#EFF8FB" stroke-width="6"/>
+<line x1="41" y1="51.6316" x2="63" y2="51.6316" stroke="#EFF8FB" stroke-width="6"/>
+<line x1="47" y1="66" x2="69" y2="66" stroke="#EFF8FB" stroke-width="6"/>
+<line x1="66" y1="54" x2="66" y2="63" stroke="#EFF8FB" stroke-width="6"/>
+<line x1="76" y1="39" x2="76" y2="63" stroke="#EFF8FB" stroke-width="6"/>
+<line x1="79" y1="36" x2="98" y2="36" stroke="#EFF8FB" stroke-width="6"/>
+<line x1="79" y1="66" x2="98" y2="66" stroke="#EFF8FB" stroke-width="6"/>
+<defs>
+<linearGradient id="paint0_linear_0_1" x1="54" y1="0" x2="54" y2="108" gradientUnits="userSpaceOnUse">
+<stop offset="0.0520833" stop-color="#83D9FD"/>
+<stop offset="1" stop-color="#2A7EAE"/>
+</linearGradient>
+</defs>
+</svg>

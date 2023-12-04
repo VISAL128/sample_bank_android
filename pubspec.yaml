@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.0+1
+version: 1.0.2+1.0.2
 
 environment:
   sdk: '>=3.0.6 <4.0.0'
@@ -35,7 +35,7 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.2
-  go_router: ^10.1.2
+  go_router: ^11.1.2
   url_strategy: ^0.2.0
   flutter_screen_lock: ^9.0.1
   vibration: ^1.8.1
@@ -45,7 +45,9 @@ dependencies:
   image_gallery_saver: ^2.0.3
   url_launcher: ^6.1.14
   http: ^1.1.0
-  uuid: ^3.0.0
+  intl: ^0.18.1
+  package_info_plus: ^4.2.0
+  
   
 
 dev_dependencies:
@@ -58,6 +60,18 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^2.0.0
+  flutter_launcher_icons: ^0.13.1
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "asset/bank_icon.png"
+  min_sdk_android: 21 # android min sdk min:16, default 21
+  web:
+    generate: true
+    image_path: "asset/bank_icon.png"
+    background_color: "#hexcode"
+    theme_color: "#hexcode"
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -74,6 +88,8 @@ flutter:
   assets:
     - asset/shop.png
     - asset/check.png
+    - asset/cancel.png
+    - asset/bank_icon.png
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see

@@ -1,73 +1,112 @@
+// ignore_for_file: depend_on_referenced_packages
+import 'package:deep_link/presentation/screens/checkout_screen.dart';
 
-import 'package:deep_link/mobile_widget/mobile_comfirm.dart';
-import 'package:deep_link/mobile_widget/mobile_pin_screen.dart';
-import 'package:deep_link/mobile_widget/mobile_success.dart';
-import 'package:deep_link/model/new_model_test.dart';
-import 'package:deep_link/web_widget/main_responsive/web_responsive_confirm.dart';
-import 'package:deep_link/web_widget/main_responsive/web_responsive_success.dart';
-import 'package:deep_link/web_widget/main_responsive/web_responsive_with_otp.dart';
-// import 'package:deep_link/web_widget/response_web/res_web_confirm.dart';
-// import 'package:deep_link/web_widget/response_web/res_web_confirm_with_otp.dart';
-// import 'package:deep_link/web_widget/response_web/res_web_success.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-// import 'package:url_strategy/url_strategy.dart';
+import 'package:flutter_web_plugins/url_strategy.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 void main() {
-  //setPathUrlStrategy();
-  runApp(MaterialApp.router(
-    routerConfig: router,
+  usePathUrlStrategy();
+  WidgetsFlutterBinding.ensureInitialized();
+  PackageInfo.fromPlatform();
+  return runApp(MaterialApp.router(
     debugShowCheckedModeBanner: false,
-    theme: ThemeData(
-      fontFamily: 'RobotoMedium',
-    ),
+    routerConfig: router,
+    theme: ThemeData(fontFamily: 'RobotoMedium'),
   ));
 }
 
+/// This handles '/' and '/details'.
+/// FOR MOBILE
 final router = GoRouter(
   routes: [
     GoRoute(
-        path: '/',
-        builder: (_, __) =>  Scaffold(
+      path: '/',
+      builder: (_, __) {
+        return Scaffold(
           appBar: AppBar(
-            centerTitle: true,
-            title:const Text("Not Found"),
+             actions: [
+            Container(
+              padding: const EdgeInsets.only(right: 10),
+              alignment: Alignment.centerRight,
+              child:FutureBuilder<PackageInfo>(
+                future: PackageInfo.fromPlatform(),
+                builder: (context,snapshot){
+                  if(snapshot.data !=null){
+                      var packageInfo=snapshot.data!;
+                      return Text("V${packageInfo.version}.${packageInfo.buildNumber}");
+                  }
+                  return const Text("V1.0.0.0");
+                },
+              )
+            )
+          ],
+            title: const Text('Home Screen')),
+          body: const Center(
+            child: Text("Welcome to Home Screen"),
           ),
-          body:const Center(
-            child: Text("Page Not Found",style: TextStyle(fontSize: 22),),
-          ),),
-        routes: [
-          GoRoute(
-            path: 'checkout/:suburl',
-            builder: (_,state)=>  WebResponsive()
-            ),
-          GoRoute(
-              name: 'confirm',
-              path: 'confirm',
-              builder: (_, __) =>const  WebResponsiveWithOTP()),
-          GoRoute(
-              name: 'success',
-              path: 'success',
-              builder: (_, __) =>const  WebResponsiveSuccess()),
-        ]),
+        );
+      },
+    ),
+    GoRoute(
+      path: '/checkout/:id',
+      builder: (_, state) {
+        String id = state.pathParameters["id"].toString();
+        return MobileConfirmScreen(
+          id,
+        );
+      },
+    ),
+    GoRoute(
+      path: '/detail',
+      builder: (_, state) {
+        //String id = state.pathParameters["id"].toString();
+        return Scaffold(
+          appBar: AppBar(title: const Text('Detail Screen')),
+          body: const Center(
+            child: Text("Welcome to Detail Screen"),
+          ),
+        );
+      },
+    )
   ],
 );
 
+/// FOR WEB
+///
 // final router = GoRouter(
 //   routes: [
 //     GoRoute(
-//         path: '/:suburl',
-        
-//         builder: (_, __) =>  MobileConfirmScreen(),
+//         path: '/',
+//         builder: (_, __) => Scaffold(
+//               appBar: AppBar(
+//                 backgroundColor: CONST.white,
+//                 centerTitle: true,
+//                 title: const Text("Not Found"),
+//               ),
+//               body: const Center(
+//                 child: Text(
+//                   "Page Not Found",
+//                   style: TextStyle(fontSize: 22),
+//                 ),
+//               ),
+//             ),
 //         routes: [
+//           GoRoute(
+//               path: 'checkout/:id',
+//               builder: (_, state) {
+//                 String id = state.pathParameters['id'].toString();
+//                 return WebMainConfirm(suburl: id,);
+//               }),
 //           GoRoute(
 //               name: 'confirm',
 //               path: 'confirm',
-//               builder: (_, __) =>  MobilePinScreen()),
+//               builder: (_, __) => WebMainWithOTP()),
 //           GoRoute(
 //               name: 'success',
 //               path: 'success',
-//               builder: (_, __) =>  MobileSuccessScreen()),
+//               builder: (_, __) => WebMainSuccess()),
 //         ]),
 //   ],
 // );
