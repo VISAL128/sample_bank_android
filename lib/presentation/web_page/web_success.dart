@@ -8,6 +8,7 @@ import 'package:deep_link/core/models/models.dart';
 import 'package:flutter/material.dart';
 
 
+// ignore: must_be_immutable
 class WebSuccess extends StatelessWidget {
 
 

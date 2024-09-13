@@ -4,6 +4,7 @@ import 'package:deep_link/core/models/models.dart';
 import 'package:deep_link/presentation/web_page/main_responsive/web_main_with_otp.dart';
 import 'package:flutter/material.dart';
 
+// ignore: must_be_immutable
 class WebConfirm extends StatefulWidget {
   //InquiryV4ResponseModel inquiryV5ResponseModel;
   InquiryV5ResponseModel inquiryV5ResponseModel;

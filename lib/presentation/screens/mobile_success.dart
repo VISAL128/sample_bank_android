@@ -13,6 +13,7 @@ import 'package:go_router/go_router.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+// ignore: must_be_immutable
 class MobileSuccessScreen extends StatefulWidget {
   late String myAccount;
   late String identityCode;
@@ -32,7 +33,7 @@ class MobileSuccessScreen extends StatefulWidget {
 
 class _MobileSuccessScreenState extends State<MobileSuccessScreen> {
   Future<ConfirmV3ResponseModel> confirmV3Asyn() {
-    final now = DateTime.now();
+    //final now = DateTime.now();
     String guid = GenerateBase64.genderateBase64String();
     return SubmitPayment.submitV3Payment(ConfirmV3RequestModel(
         identityCode: widget.identityCode,
@@ -440,14 +441,14 @@ class _MobileSuccessScreenState extends State<MobileSuccessScreen> {
     );
   }
 
-  Future<dynamic> _getDirectory() async {
+  Future<dynamic> getDirectory() async {
     final directory = await getTemporaryDirectory();
     String fileName = DateTime.now().microsecondsSinceEpoch.toString();
     final file = File('${directory.path}/$fileName.png');
     return file;
   }
 
-  dynamic _flutterToastMessage(BuildContext context, String message) {
+  dynamic flutterToastMessage(BuildContext context, String message) {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       behavior: SnackBarBehavior.floating,
       content: Align(

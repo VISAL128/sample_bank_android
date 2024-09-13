@@ -8,6 +8,7 @@ import 'package:deep_link/presentation/web_page/responsive_web/res_web_confirm.d
 import 'package:deep_link/presentation/web_page/web_confrim.dart';
 import 'package:flutter/material.dart';
 
+// ignore: must_be_immutable
 class WebMainConfirm extends StatelessWidget {
 
 

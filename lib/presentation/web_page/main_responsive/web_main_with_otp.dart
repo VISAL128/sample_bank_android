@@ -4,6 +4,7 @@ import 'package:deep_link/presentation/web_page/responsive_web/res_web_confirm_w
 import 'package:deep_link/presentation/web_page/web_confirm_with_otp.dart';
 import 'package:flutter/material.dart';
 
+// ignore: must_be_immutable
 class WebMainWithOTP extends StatelessWidget {
   WebMainWithOTP({super.key});
   //late InquiryV4ResponseModel inquiryV5ResponseModel;

@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:uuid/uuid.dart';
 
+// ignore: must_be_immutable
 class WebConfrimWithOTP extends StatefulWidget {
   //InquiryV4ResponseModel inquiryV5ResponseModel;
   InquiryV5ResponseModel inquiryV5ResponseModel;
@@ -405,8 +406,8 @@ class _WebConfrimWithOTPState extends State<WebConfrimWithOTP> {
   }
 
   Future<ConfirmV2ResponseModel> confirmAsync() {
-    final now = DateTime.now();
-    String guid = now.microsecondsSinceEpoch.toString();
+    // final now = DateTime.now();
+    // String guid = now.microsecondsSinceEpoch.toString();
     return SubmitPayment.submitV2Payment(ConfirmV2RequestModel(
         billCode: widget.identityCode,
         customerCode: widget.identityCode,

@@ -8,6 +8,7 @@ import 'package:deep_link/presentation/web_page/main_responsive/web_main_success
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+// ignore: must_be_immutable
 class ResWebConfirmWithOPT extends StatefulWidget {
   //InquiryV4ResponseModel inquiryV5ResponseModel;
   InquiryV5ResponseModel inquiryV5ResponseModel;
@@ -356,6 +357,7 @@ class _ResWebConfirmWithOPTState extends State<ResWebConfirmWithOPT> {
                                   paymentFeeChargeBy: ""));
                               if (confirmResponseModel.code != "SUCCESS") {
                                 await Navigator.pushReplacement(
+                                    // ignore: use_build_context_synchronously
                                     (context),
                                     MaterialPageRoute(
                                         builder: (context) =>
@@ -368,6 +370,7 @@ class _ResWebConfirmWithOPTState extends State<ResWebConfirmWithOPT> {
                                             )));
                               } else {
                                 await Navigator.pushReplacement(
+                                    // ignore: use_build_context_synchronously
                                     (context),
                                     MaterialPageRoute(
                                         builder: (context) =>

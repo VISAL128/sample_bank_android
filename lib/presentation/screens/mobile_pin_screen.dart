@@ -4,10 +4,10 @@ import 'package:deep_link/core/models/inquiry_response_model.dart';
 import 'package:deep_link/presentation/screens/mobile_success.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screen_lock/flutter_screen_lock.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:vibration/vibration.dart';
 import '../../core/models/models.dart';
 
+// ignore: must_be_immutable
 class MobilePinScreen extends StatefulWidget {
   late String myAccount;
   late String identityCode;

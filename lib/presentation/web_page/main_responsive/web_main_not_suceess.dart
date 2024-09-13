@@ -4,6 +4,7 @@ import 'package:deep_link/presentation/web_page/responsive_web/res_web_not_succe
 import 'package:deep_link/presentation/web_page/web_not_success.dart';
 import 'package:flutter/material.dart';
 
+// ignore: must_be_immutable
 class WebMainNotSuccess extends StatelessWidget {
    WebMainNotSuccess({super.key});
    late ConfirmV2ResponseModel confirmResponseModel;

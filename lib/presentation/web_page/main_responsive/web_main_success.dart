@@ -4,6 +4,7 @@ import 'package:deep_link/presentation/web_page/responsive_web/res_web_success.d
 import 'package:deep_link/presentation/web_page/web_success.dart';
 import 'package:flutter/material.dart';
 
+// ignore: must_be_immutable
 class WebMainSuccess extends StatelessWidget {
 
   WebMainSuccess({super.key});
