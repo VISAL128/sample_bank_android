@@ -3,16 +3,20 @@ import 'package:deep_link/core/models/confirm_response_model.dart';
 import 'package:deep_link/core/models/inquiry_response_model.dart';
 import 'package:deep_link/core/models/models.dart';
 import 'package:flutter/material.dart';
-import 'package:screenshot/screenshot.dart';
+
 
 class ResWebNotSuccess extends StatelessWidget {
-  ScreenshotController screenshotController=ScreenshotController();
+
   ConfirmV2ResponseModel confirmResponseModel;
   //InquiryV4ResponseModel inquiryV5ResponseModel;
   InquiryV5ResponseModel inquiryV5ResponseModel;
   String myAccount;
 
-  ResWebNotSuccess({required this.confirmResponseModel,required this.inquiryV5ResponseModel,required this.myAccount,super.key});
+  ResWebNotSuccess(
+      {required this.confirmResponseModel,
+      required this.inquiryV5ResponseModel,
+      required this.myAccount,
+      super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -55,13 +59,15 @@ class ResWebNotSuccess extends StatelessWidget {
                         const SizedBox(
                           width: 10,
                         ),
-                         Text(
+                        Text(
                           inquiryV5ResponseModel.data!.merchant.name,
-                          style:const TextStyle(fontSize: 18),
+                          style: const TextStyle(fontSize: 18),
                         )
                       ],
                     ),
-                    const SizedBox(height: 40,),
+                    const SizedBox(
+                      height: 40,
+                    ),
                     Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -70,20 +76,24 @@ class ResWebNotSuccess extends StatelessWidget {
                         ),
                         RichText(
                             text: TextSpan(
-                                text: ' ${ConvertFormat.convertCurrency(inquiryV5ResponseModel.data!.transaction!.totalAmount, inquiryV5ResponseModel.data!.transaction!.currency)}',
+                                text:
+                                    ' ${ConvertFormat.convertCurrency(inquiryV5ResponseModel.data!.transaction!.totalAmount!, inquiryV5ResponseModel.data!.transaction!.currency)}',
                                 style: TextStyle(
                                     fontSize: 30,
                                     color: CONST.fontColor,
                                     fontWeight: FontWeight.bold),
                                 children: [
                               TextSpan(
-                                  text: inquiryV5ResponseModel.data!.transaction!.currency,
+                                  text: inquiryV5ResponseModel
+                                      .data!.transaction!.currency,
                                   style: TextStyle(
                                       fontSize: 18, color: CONST.fontColor))
                             ]))
                       ],
                     ),
-                    const SizedBox(height: 40,),
+                    const SizedBox(
+                      height: 40,
+                    ),
                     Container(
                         width: MediaQuery.sizeOf(context).width * 0.7,
                         decoration: BoxDecoration(
@@ -101,7 +111,7 @@ class ResWebNotSuccess extends StatelessWidget {
                                   style: TextStyle(color: CONST.white),
                                 ),
                                 Text(
-                                  "${ConvertFormat.convertCurrency(inquiryV5ResponseModel.data!.transaction!.originalAmount, inquiryV5ResponseModel.data!.transaction!.currency)} ${inquiryV5ResponseModel.data!.transaction!.currency}",
+                                  "${ConvertFormat.convertCurrency(inquiryV5ResponseModel.data!.transaction!.originalAmount!, inquiryV5ResponseModel.data!.transaction!.currency)} ${inquiryV5ResponseModel.data!.transaction!.currency}",
                                   style: TextStyle(color: CONST.white),
                                 )
                               ],
@@ -117,7 +127,7 @@ class ResWebNotSuccess extends StatelessWidget {
                                   style: TextStyle(color: CONST.white),
                                 ),
                                 Text(
-                                   "${ConvertFormat.convertCurrency(inquiryV5ResponseModel.data!.transaction!.convenienceFeeAmount, inquiryV5ResponseModel.data!.transaction!.currency)} ${inquiryV5ResponseModel.data!.transaction!.currency}",
+                                  "${ConvertFormat.convertCurrency(inquiryV5ResponseModel.data!.transaction!.convenienceFeeAmount!, inquiryV5ResponseModel.data!.transaction!.currency)} ${inquiryV5ResponseModel.data!.transaction!.currency}",
                                   style: TextStyle(color: CONST.white),
                                 )
                               ],
@@ -139,7 +149,7 @@ class ResWebNotSuccess extends StatelessWidget {
                                   style: TextStyle(color: CONST.white),
                                 ),
                                 Text(
-                                    "${ConvertFormat.convertCurrency(inquiryV5ResponseModel.data!.transaction!.totalAmount, inquiryV5ResponseModel.data!.transaction!.currency)} ${inquiryV5ResponseModel.data!.transaction!.currency}",
+                                  "${ConvertFormat.convertCurrency(inquiryV5ResponseModel.data!.transaction!.totalAmount!, inquiryV5ResponseModel.data!.transaction!.currency)} ${inquiryV5ResponseModel.data!.transaction!.currency}",
                                   style: TextStyle(color: CONST.white),
                                 )
                               ],
@@ -153,8 +163,6 @@ class ResWebNotSuccess extends StatelessWidget {
                         thickness: 1,
                       ),
                     ),
-            
-                    
                     Column(
                       children: [
                         Image.asset(
@@ -167,12 +175,13 @@ class ResWebNotSuccess extends StatelessWidget {
                         ),
                         Text(
                           confirmResponseModel.code,
-                          style: TextStyle(fontSize: 28, color: CONST.fontColor),
+                          style:
+                              TextStyle(fontSize: 28, color: CONST.fontColor),
                         ),
                         const SizedBox(
                           height: 10,
                         ),
-                        
+
                         const SizedBox(
                           height: 40,
                         ),
@@ -192,7 +201,8 @@ class ResWebNotSuccess extends StatelessWidget {
                                 style: TextStyle(color: CONST.fontColor),
                               ),
                               Text(
-                                ConvertFormat.convertDateTimeToString(confirmResponseModel.data.paidDate),
+                                ConvertFormat.convertDateTimeToString(
+                                    confirmResponseModel.data.paidDate),
                                 style: TextStyle(color: CONST.fontColor),
                               )
                             ],
@@ -258,7 +268,7 @@ class ResWebNotSuccess extends StatelessWidget {
                                 style: TextStyle(color: CONST.fontColor),
                               ),
                               Text(
-                                   "${ConvertFormat.convertCurrency(confirmResponseModel.data.billAmount, confirmResponseModel.data.currency)} ${confirmResponseModel.data.currency}",
+                                "${ConvertFormat.convertCurrency(confirmResponseModel.data.billAmount, confirmResponseModel.data.currency)} ${confirmResponseModel.data.currency}",
                                 style: TextStyle(color: CONST.fontColor),
                               )
                             ],
@@ -280,7 +290,7 @@ class ResWebNotSuccess extends StatelessWidget {
                                 style: TextStyle(color: CONST.fontColor),
                               ),
                               Text(
-                                  "${ConvertFormat.convertCurrency(confirmResponseModel.data.feeAmount, confirmResponseModel.data.currency)} ${confirmResponseModel.data.currency}",
+                                "${ConvertFormat.convertCurrency(confirmResponseModel.data.feeAmount, confirmResponseModel.data.currency)} ${confirmResponseModel.data.currency}",
                                 style: TextStyle(color: CONST.fontColor),
                               )
                             ],
@@ -302,7 +312,7 @@ class ResWebNotSuccess extends StatelessWidget {
                                 style: TextStyle(color: CONST.fontColor),
                               ),
                               Text(
-                                  "${ConvertFormat.convertCurrency(confirmResponseModel.data.totalAmount, confirmResponseModel.data.currency)} ${confirmResponseModel.data.currency}",
+                                "${ConvertFormat.convertCurrency(confirmResponseModel.data.totalAmount, confirmResponseModel.data.currency)} ${confirmResponseModel.data.currency}",
                                 style: TextStyle(color: CONST.fontColor),
                               )
                             ],
@@ -316,29 +326,29 @@ class ResWebNotSuccess extends StatelessWidget {
                         const SizedBox(
                           height: 40,
                         ),
-                      //    Row(
-                      //     mainAxisSize: MainAxisSize.min,
-                      //   children: [
-                      //     IconButton(
-                      //       onPressed: (){
-                      //           screenshotController.captureFromWidget(
-                      //             const ScreenShotWidget()
-                      //           ).then((image){
-                      //               saveBytesAsImageFile(image, 'image.png');
-                      //           });
-                      //       },
-                      //      icon: Icon(Icons.file_download_outlined,color: CONST.backColor.withOpacity(0.8),)
-                      //      ),
-                      //     //  const SizedBox(width: 20,),
-                      //     //  IconButton(
-                      //     //   onPressed: (){
-      
-                      //     //   },
-                      //     //  icon: Icon(Icons.share_outlined,color: CONST.backColor.withOpacity(0.8),)
-                      //     //  ),
-                      //   ],
-                      // ),
-                      const SizedBox(
+                        //    Row(
+                        //     mainAxisSize: MainAxisSize.min,
+                        //   children: [
+                        //     IconButton(
+                        //       onPressed: (){
+                        //           screenshotController.captureFromWidget(
+                        //             const ScreenShotWidget()
+                        //           ).then((image){
+                        //               saveBytesAsImageFile(image, 'image.png');
+                        //           });
+                        //       },
+                        //      icon: Icon(Icons.file_download_outlined,color: CONST.backColor.withOpacity(0.8),)
+                        //      ),
+                        //     //  const SizedBox(width: 20,),
+                        //     //  IconButton(
+                        //     //   onPressed: (){
+
+                        //     //   },
+                        //     //  icon: Icon(Icons.share_outlined,color: CONST.backColor.withOpacity(0.8),)
+                        //     //  ),
+                        //   ],
+                        // ),
+                        const SizedBox(
                           height: 20,
                         ),
                         GestureDetector(

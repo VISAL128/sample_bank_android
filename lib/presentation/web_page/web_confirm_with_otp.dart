@@ -79,9 +79,9 @@ class _WebConfrimWithOTPState extends State<WebConfrimWithOTP> {
                 text: TextSpan(
                     text: ConvertFormat.convertCurrency(
                         widget.inquiryV5ResponseModel.data!.transaction!
-                            .originalAmount,
-                        widget
-                            .inquiryV5ResponseModel.data!.transaction!.currency),
+                            .originalAmount!,
+                        widget.inquiryV5ResponseModel.data!.transaction!
+                            .currency),
                     style: TextStyle(
                         fontSize: 30,
                         color: CONST.fontColor,
@@ -113,7 +113,7 @@ class _WebConfrimWithOTPState extends State<WebConfrimWithOTP> {
                       style: TextStyle(color: CONST.white),
                     ),
                     Text(
-                      "${ConvertFormat.convertCurrency(widget.inquiryV5ResponseModel.data!.transaction!.originalAmount, widget.inquiryV5ResponseModel.data!.transaction!.currency)} ${widget.inquiryV5ResponseModel.data!.transaction!.currency}",
+                      "${ConvertFormat.convertCurrency(widget.inquiryV5ResponseModel.data!.transaction!.originalAmount!, widget.inquiryV5ResponseModel.data!.transaction!.currency)} ${widget.inquiryV5ResponseModel.data!.transaction!.currency}",
                       style: TextStyle(color: CONST.white),
                     )
                   ],
@@ -129,7 +129,7 @@ class _WebConfrimWithOTPState extends State<WebConfrimWithOTP> {
                       style: TextStyle(color: CONST.white),
                     ),
                     Text(
-                      "${ConvertFormat.convertCurrency(widget.inquiryV5ResponseModel.data!.transaction!.convenienceFeeAmount, widget.inquiryV5ResponseModel.data!.transaction!.currency)} ${widget.inquiryV5ResponseModel.data!.transaction!.currency}",
+                      "${ConvertFormat.convertCurrency(widget.inquiryV5ResponseModel.data!.transaction!.convenienceFeeAmount!, widget.inquiryV5ResponseModel.data!.transaction!.currency)} ${widget.inquiryV5ResponseModel.data!.transaction!.currency}",
                       style: TextStyle(color: CONST.white),
                     )
                   ],
@@ -154,7 +154,7 @@ class _WebConfrimWithOTPState extends State<WebConfrimWithOTP> {
                       ),
                     ),
                     Text(
-                      "${ConvertFormat.convertCurrency(widget.inquiryV5ResponseModel.data!.transaction!.totalAmount, widget.inquiryV5ResponseModel.data!.transaction!.currency)} ${widget.inquiryV5ResponseModel.data!.transaction!.currency}",
+                      "${ConvertFormat.convertCurrency(widget.inquiryV5ResponseModel.data!.transaction!.totalAmount!, widget.inquiryV5ResponseModel.data!.transaction!.currency)} ${widget.inquiryV5ResponseModel.data!.transaction!.currency}",
                       style: TextStyle(
                         color: CONST.white,
                         fontWeight: FontWeight.bold,
@@ -411,20 +411,21 @@ class _WebConfrimWithOTPState extends State<WebConfrimWithOTP> {
         billCode: widget.identityCode,
         customerCode: widget.identityCode,
         billAmount:
-            widget.inquiryV5ResponseModel.data!.transaction!.originalAmount,
-        totalAmount: widget.inquiryV5ResponseModel.data!.transaction!.totalAmount,
+            widget.inquiryV5ResponseModel.data!.transaction!.originalAmount!,
+        totalAmount:
+            widget.inquiryV5ResponseModel.data!.transaction!.totalAmount!,
         currency: widget.inquiryV5ResponseModel.data!.transaction!.currency,
         paymentToken:
             widget.inquiryV5ResponseModel.data!.transaction!.paymentToken,
         paymentBy: widget.myAccount,
         paymentAccount: widget.myAccount,
         paymentType: "Online",
-        refNo:const Uuid().v1(),
+        refNo: const Uuid().v1(),
         note: "payment from deeplink",
         paymentAccountName: widget.myAccount,
         paymentAccountPhoneNumber: widget.myAccount,
-        paymentFee:
-            widget.inquiryV5ResponseModel.data!.transaction!.convenienceFeeAmount,
+        paymentFee: widget
+            .inquiryV5ResponseModel.data!.transaction!.convenienceFeeAmount!,
         paymentChannel:
             widget.inquiryV5ResponseModel.data!.transaction!.feeChannel,
         paymentFeeChargeBy: ""));

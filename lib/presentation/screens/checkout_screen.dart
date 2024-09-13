@@ -1,12 +1,13 @@
-import 'dart:io';
+import 'dart:async';
 
 import 'package:deep_link/core/helper/decode_base64.dart';
 import 'package:deep_link/core/models/inquiry_response_model.dart';
 import 'package:deep_link/core/models/inquriy_request_model.dart';
 import 'package:deep_link/presentation/screens/mobile_pin_screen.dart';
 import 'package:flutter/material.dart';
+
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:url_launcher/url_launcher.dart';
+
 
 import '../../core/api/inquiry_request.dart';
 import '../../core/helper/convert_format.dart';
@@ -338,7 +339,7 @@ class _MobileConfirmScreenState extends State<MobileConfirmScreen> {
                                         fontWeight: FontWeight.w500),
                                   ),
                                   Text(
-                                      "${ConvertFormat.convertCurrency(snapshot.data!.data!.transaction!.originalAmount, snapshot.data!.data!.transaction!.currency)}  ${snapshot.data!.data!.transaction!.currency}",
+                                      "${ConvertFormat.convertCurrency(snapshot.data!.data!.transaction!.originalAmount!, snapshot.data!.data!.transaction!.currency)}  ${snapshot.data!.data!.transaction!.currency}",
                                       style: TextStyle(color: CONST.fontColor))
                                 ],
                               ),
@@ -354,7 +355,7 @@ class _MobileConfirmScreenState extends State<MobileConfirmScreen> {
                                           color: CONST.fontColor,
                                           fontWeight: FontWeight.w500)),
                                   Text(
-                                      "${ConvertFormat.convertCurrency(snapshot.data!.data!.transaction!.convenienceFeeAmount, snapshot.data!.data!.transaction!.currency)}  ${snapshot.data!.data!.transaction!.currency}",
+                                      "${ConvertFormat.convertCurrency(snapshot.data!.data!.transaction!.convenienceFeeAmount!, snapshot.data!.data!.transaction!.currency)}  ${snapshot.data!.data!.transaction!.currency}",
                                       style: TextStyle(color: CONST.fontColor))
                                 ],
                               ),
@@ -374,7 +375,7 @@ class _MobileConfirmScreenState extends State<MobileConfirmScreen> {
                                           color: CONST.fontColor,
                                           fontWeight: FontWeight.w500)),
                                   Text(
-                                      "${ConvertFormat.convertCurrency(snapshot.data!.data!.transaction!.totalAmount, snapshot.data!.data!.transaction!.currency)}  ${snapshot.data!.data!.transaction!.currency}",
+                                      "${ConvertFormat.convertCurrency(snapshot.data!.data!.transaction!.totalAmount!, snapshot.data!.data!.transaction!.currency)}  ${snapshot.data!.data!.transaction!.currency}",
                                       style: TextStyle(
                                           fontSize: 16,
                                           color: CONST.fontColor,

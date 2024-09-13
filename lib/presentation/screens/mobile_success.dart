@@ -1,16 +1,19 @@
+import 'dart:async';
 import 'dart:io';
 import 'package:deep_link/core/api/submit_payment.dart';
 import 'package:deep_link/core/helper/convert_format.dart';
+import 'package:deep_link/core/helper/generate_base64.dart';
 import 'package:deep_link/core/models/confirm_request_model.dart';
 import 'package:deep_link/core/models/confirm_response_model.dart';
 import 'package:deep_link/core/models/inquiry_response_model.dart';
 import 'package:deep_link/core/models/models.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_timer_countdown/flutter_timer_countdown.dart';
+import 'package:go_router/go_router.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:screenshot/screenshot.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-class MobileSuccessScreen extends StatelessWidget {
+class MobileSuccessScreen extends StatefulWidget {
   late String myAccount;
   late String identityCode;
   //late InquiryV4ResponseModel inquiryV5ResponseModel;
@@ -23,29 +26,42 @@ class MobileSuccessScreen extends StatelessWidget {
       required this.identityCode,
       super.key});
 
-  ScreenshotController screenshotController = ScreenshotController();
+  @override
+  State<MobileSuccessScreen> createState() => _MobileSuccessScreenState();
+}
 
+class _MobileSuccessScreenState extends State<MobileSuccessScreen> {
   Future<ConfirmV3ResponseModel> confirmV3Asyn() {
     final now = DateTime.now();
-    String guid = now.microsecondsSinceEpoch.toString();
+    String guid = GenerateBase64.genderateBase64String();
     return SubmitPayment.submitV3Payment(ConfirmV3RequestModel(
-        identityCode: identityCode,
-        feeChannel: inquiryV5ResponseModel.data!.transaction!.feeChannel,
+        identityCode: widget.identityCode,
+        feeChannel: widget.inquiryV5ResponseModel.data!.transaction!.feeChannel,
         bankRef: guid,
         bankDate: DateTime.now().toString(),
         originalAmount:
-            inquiryV5ResponseModel.data!.transaction!.originalAmount,
-        convenienceFeeAmount:
-            inquiryV5ResponseModel.data!.transaction!.convenienceFeeAmount,
+            widget.inquiryV5ResponseModel.data!.transaction!.originalAmount!,
+        convenienceFeeAmount: widget
+            .inquiryV5ResponseModel.data!.transaction!.convenienceFeeAmount!,
         sponsorFeeAmount:
-            inquiryV5ResponseModel.data!.transaction!.sponsorFeeAmount,
-        totalAmount: inquiryV5ResponseModel.data!.transaction!.totalAmount,
-        currency: inquiryV5ResponseModel.data!.transaction!.currency,
+            widget.inquiryV5ResponseModel.data!.transaction!.sponsorFeeAmount!,
+        totalAmount:
+            widget.inquiryV5ResponseModel.data!.transaction!.totalAmount!,
+        currency: widget.inquiryV5ResponseModel.data!.transaction!.currency,
         description: "Payment Online",
-        paymentToken: inquiryV5ResponseModel.data!.transaction!.paymentToken,
-        payerAccountNo: myAccount,
-        payerAccountName: myAccount,
-        payerPhone: myAccount));
+        paymentToken:
+            widget.inquiryV5ResponseModel.data!.transaction!.paymentToken,
+        payerAccountNo: widget.myAccount,
+        payerAccountName: widget.myAccount,
+        payerPhone: widget.myAccount));
+  }
+
+  DateTime endTime = DateTime.now().add(const Duration(seconds: 30));
+  bool isShowCountDown = false;
+
+  @override
+  void initState() {
+    super.initState();
   }
 
   @override
@@ -112,6 +128,7 @@ class MobileSuccessScreen extends StatelessWidget {
                       ),
                     );
                   }
+                  isShowCountDown = true;
                   return Stack(children: [
                     Container(
                       height: MediaQuery.sizeOf(context).height * 0.4,
@@ -164,8 +181,8 @@ class MobileSuccessScreen extends StatelessWidget {
                                       height: 10,
                                     ),
                                     Text(
-                                      inquiryV5ResponseModel
-                                          .data!.merchant.name,
+                                      widget.inquiryV5ResponseModel.data!
+                                          .merchant.name,
                                       style: TextStyle(color: CONST.fontColor),
                                     ),
                                     const SizedBox(
@@ -174,15 +191,18 @@ class MobileSuccessScreen extends StatelessWidget {
                                     RichText(
                                         text: TextSpan(
                                             text:
-                                                '- ${ConvertFormat.convertCurrency(inquiryV5ResponseModel.data!.transaction!.totalAmount, inquiryV5ResponseModel.data!.transaction!.currency)}',
+                                                '- ${ConvertFormat.convertCurrency(widget.inquiryV5ResponseModel.data!.transaction!.totalAmount!, widget.inquiryV5ResponseModel.data!.transaction!.currency)}',
                                             style: TextStyle(
                                                 color: CONST.fontColor,
                                                 fontSize: 20,
                                                 fontWeight: FontWeight.bold),
                                             children: [
                                           TextSpan(
-                                              text: inquiryV5ResponseModel
-                                                  .data!.transaction!.currency,
+                                              text: widget
+                                                  .inquiryV5ResponseModel
+                                                  .data!
+                                                  .transaction!
+                                                  .currency,
                                               style: TextStyle(
                                                   color: CONST.fontColor,
                                                   fontSize: 16,
@@ -232,7 +252,7 @@ class MobileSuccessScreen extends StatelessWidget {
                                         Text("From account",
                                             style: TextStyle(
                                                 color: CONST.fontColor)),
-                                        Text(myAccount,
+                                        Text(widget.myAccount,
                                             style: TextStyle(
                                                 color: CONST.fontColor))
                                       ],
@@ -296,6 +316,22 @@ class MobileSuccessScreen extends StatelessWidget {
                               ),
                             ),
                           ),
+
+                          isShowCountDown
+                              ? TimerCountdown(
+                                  format: CountDownTimerFormat.secondsOnly,
+                                  secondsDescription: '',
+                                  endTime: DateTime.now()
+                                      .add(const Duration(seconds: 30)),
+                                  onEnd: () {
+                                    while (Navigator.of(context).canPop()) {
+                                      Navigator.of(context).pop();
+                                    }
+
+                                    GoRouter.of(context).go('/');
+                                  },
+                                )
+                              : const SizedBox.shrink()
                           // Row(
                           //   mainAxisSize: MainAxisSize.min,
                           //   children: [
@@ -352,17 +388,22 @@ class MobileSuccessScreen extends StatelessWidget {
                             left: 10, right: 10, bottom: 10),
                         child: SafeArea(
                             child: GestureDetector(
-                                onTap: () {
+                                onTap: () async {
                                   //launch to merchant app
-                                  if (inquiryV5ResponseModel.data!.transaction!
-                                      .redirectUrl.isNotEmpty) {
-                                    launchUrl(
-                                        Uri.parse(inquiryV5ResponseModel
-                                            .data!.transaction!.redirectUrl),
-                                        mode: LaunchMode.externalApplication);
 
-                                    exit(0);
+                                  var url = widget.inquiryV5ResponseModel.data!
+                                      .url.returnUrl;
+                                  if (url.isEmpty) {
+                                    url = "https://deeplink-sample.bill24.io/";
                                   }
+                                  launchUrl(Uri.parse(url),
+                                      mode: LaunchMode.externalApplication);
+
+                                  while (Navigator.of(context).canPop()) {
+                                    Navigator.of(context).pop();
+                                  }
+                                  GoRouter.of(context).go('/');
+                                  exit(0);
                                 },
                                 child: Container(
                                   height: 50,
@@ -389,6 +430,7 @@ class MobileSuccessScreen extends StatelessWidget {
                     child: const Text("Can not submit payment"),
                   );
                 } else {
+                  isShowCountDown = false;
                   return Container(
                     alignment: Alignment.center,
                     child: const CircularProgressIndicator(),

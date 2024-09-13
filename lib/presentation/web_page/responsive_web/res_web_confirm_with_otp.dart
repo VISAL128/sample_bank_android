@@ -1,4 +1,3 @@
-
 import 'package:deep_link/core/api/submit_payment.dart';
 import 'package:deep_link/core/helper/convert_format.dart';
 import 'package:deep_link/core/models/confirm_request_model.dart';
@@ -9,18 +8,16 @@ import 'package:deep_link/presentation/web_page/main_responsive/web_main_success
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-
 class ResWebConfirmWithOPT extends StatefulWidget {
-
   //InquiryV4ResponseModel inquiryV5ResponseModel;
   InquiryV5ResponseModel inquiryV5ResponseModel;
   String myAccount;
   String identityCode;
-  ResWebConfirmWithOPT({
-    required this.inquiryV5ResponseModel,
-    required this.myAccount, 
-    required this.identityCode,
-    super.key});
+  ResWebConfirmWithOPT(
+      {required this.inquiryV5ResponseModel,
+      required this.myAccount,
+      required this.identityCode,
+      super.key});
 
   @override
   State<ResWebConfirmWithOPT> createState() => _ResWebConfirmWithOPTState();
@@ -42,7 +39,6 @@ class _ResWebConfirmWithOPTState extends State<ResWebConfirmWithOPT> {
     super.initState();
     _isCorrectOTP = true;
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -109,18 +105,18 @@ class _ResWebConfirmWithOPTState extends State<ResWebConfirmWithOPT> {
                           RichText(
                               text: TextSpan(
                                   text: ConvertFormat.convertCurrency(
-                                      widget.inquiryV5ResponseModel.data!.transaction!
-                                          .originalAmount,
-                                      widget.inquiryV5ResponseModel.data!.transaction!
-                                          .currency),
+                                      widget.inquiryV5ResponseModel.data!
+                                          .transaction!.originalAmount!,
+                                      widget.inquiryV5ResponseModel.data!
+                                          .transaction!.currency),
                                   style: TextStyle(
                                       fontSize: 30,
                                       color: CONST.fontColor,
                                       fontWeight: FontWeight.bold),
                                   children: [
                                 TextSpan(
-                                    text: widget
-                                        .inquiryV5ResponseModel.data!.transaction!.currency,
+                                    text: widget.inquiryV5ResponseModel.data!
+                                        .transaction!.currency,
                                     style: TextStyle(
                                         fontSize: 18, color: CONST.fontColor))
                               ]))
@@ -146,7 +142,7 @@ class _ResWebConfirmWithOPTState extends State<ResWebConfirmWithOPT> {
                                   style: TextStyle(color: CONST.white),
                                 ),
                                 Text(
-                                  "${ConvertFormat.convertCurrency(widget.inquiryV5ResponseModel.data!.transaction!.originalAmount, widget.inquiryV5ResponseModel.data!.transaction!.currency)} ${widget.inquiryV5ResponseModel.data!.transaction!.currency}",
+                                  "${ConvertFormat.convertCurrency(widget.inquiryV5ResponseModel.data!.transaction!.originalAmount!, widget.inquiryV5ResponseModel.data!.transaction!.currency)} ${widget.inquiryV5ResponseModel.data!.transaction!.currency}",
                                   style: TextStyle(color: CONST.white),
                                 )
                               ],
@@ -162,7 +158,7 @@ class _ResWebConfirmWithOPTState extends State<ResWebConfirmWithOPT> {
                                   style: TextStyle(color: CONST.white),
                                 ),
                                 Text(
-                                  "${ConvertFormat.convertCurrency(widget.inquiryV5ResponseModel.data!.transaction!.convenienceFeeAmount, widget.inquiryV5ResponseModel.data!.transaction!.currency)} ${widget.inquiryV5ResponseModel.data!.transaction!.currency}",
+                                  "${ConvertFormat.convertCurrency(widget.inquiryV5ResponseModel.data!.transaction!.convenienceFeeAmount!, widget.inquiryV5ResponseModel.data!.transaction!.currency)} ${widget.inquiryV5ResponseModel.data!.transaction!.currency}",
                                   style: TextStyle(color: CONST.white),
                                 )
                               ],
@@ -184,7 +180,7 @@ class _ResWebConfirmWithOPTState extends State<ResWebConfirmWithOPT> {
                                   style: TextStyle(color: CONST.white),
                                 ),
                                 Text(
-                                  "${ConvertFormat.convertCurrency(widget.inquiryV5ResponseModel.data!.transaction!.totalAmount, widget.inquiryV5ResponseModel.data!.transaction!.currency)} ${widget.inquiryV5ResponseModel.data!.transaction!.currency}",
+                                  "${ConvertFormat.convertCurrency(widget.inquiryV5ResponseModel.data!.transaction!.totalAmount!, widget.inquiryV5ResponseModel.data!.transaction!.currency)} ${widget.inquiryV5ResponseModel.data!.transaction!.currency}",
                                   style: TextStyle(color: CONST.white),
                                 )
                               ],
@@ -332,52 +328,57 @@ class _ResWebConfirmWithOPTState extends State<ResWebConfirmWithOPT> {
                                 //context.goNamed('success');
                               });
 
-                              final now=DateTime.now();
-                              String guid=now.microsecondsSinceEpoch.toString();
-                              var confirmResponseModel = await SubmitPayment.submitV2Payment(
-                                ConfirmV2RequestModel(
-                                  billCode: widget.identityCode, 
-                                  customerCode: widget.identityCode, 
-                                  billAmount: widget.inquiryV5ResponseModel.data!.transaction!.originalAmount, 
-                                  totalAmount: widget.inquiryV5ResponseModel.data!.transaction!.totalAmount, 
-                                  currency: widget.inquiryV5ResponseModel.data!.transaction!.currency, 
-                                  paymentToken: widget.inquiryV5ResponseModel.data!.transaction!.paymentToken, 
-                                  paymentBy: widget.myAccount, 
-                                  paymentAccount: widget.myAccount, 
-                                  paymentType: "Online", 
-                                  refNo: guid, 
-                                  note: "payment from deeplink", 
-                                  paymentAccountName: widget.myAccount, 
-                                  paymentAccountPhoneNumber: widget.myAccount, 
-                                  paymentFee: widget.inquiryV5ResponseModel.data!.transaction!.convenienceFeeAmount, 
-                                  paymentChannel: widget.inquiryV5ResponseModel.data!.transaction!.feeChannel, 
-                                  paymentFeeChargeBy: "")
-                              );
-                                if (confirmResponseModel.code != "SUCCESS") {
-                                   await Navigator.pushReplacement(
-                                      (context),
-                                      MaterialPageRoute(
-                                          builder: (context) =>
-                                              WebMainNotSuccess.sendData(
-                                                confirmResponseModel:
-                                                    confirmResponseModel,
-                                                inquiryV5ResponseModel:
-                                                    widget.inquiryV5ResponseModel,
-                                                    myAccount: widget.myAccount,
-                                              )));
-                                } else {
-                                  await Navigator.pushReplacement(
-                                      (context),
-                                      MaterialPageRoute(
-                                          builder: (context) =>
-                                              WebMainSuccess.sendData(
-                                                confirmResponseModel:
-                                                    confirmResponseModel,
-                                                inquiryV5ResponseModel:
-                                                    widget.inquiryV5ResponseModel,
-                                                    myAccount: widget.myAccount,
-                                              )));
-                                }
+                              final now = DateTime.now();
+                              String guid =
+                                  now.microsecondsSinceEpoch.toString();
+                              var confirmResponseModel = await SubmitPayment.submitV2Payment(ConfirmV2RequestModel(
+                                  billCode: widget.identityCode,
+                                  customerCode: widget.identityCode,
+                                  billAmount: widget.inquiryV5ResponseModel
+                                      .data!.transaction!.originalAmount!,
+                                  totalAmount: widget.inquiryV5ResponseModel
+                                      .data!.transaction!.totalAmount!,
+                                  currency: widget.inquiryV5ResponseModel.data!
+                                      .transaction!.currency,
+                                  paymentToken: widget.inquiryV5ResponseModel
+                                      .data!.transaction!.paymentToken,
+                                  paymentBy: widget.myAccount,
+                                  paymentAccount: widget.myAccount,
+                                  paymentType: "Online",
+                                  refNo: guid,
+                                  note: "payment from deeplink",
+                                  paymentAccountName: widget.myAccount,
+                                  paymentAccountPhoneNumber: widget.myAccount,
+                                  paymentFee: widget.inquiryV5ResponseModel
+                                      .data!.transaction!.convenienceFeeAmount!,
+                                  paymentChannel: widget.inquiryV5ResponseModel
+                                      .data!.transaction!.feeChannel,
+                                  paymentFeeChargeBy: ""));
+                              if (confirmResponseModel.code != "SUCCESS") {
+                                await Navigator.pushReplacement(
+                                    (context),
+                                    MaterialPageRoute(
+                                        builder: (context) =>
+                                            WebMainNotSuccess.sendData(
+                                              confirmResponseModel:
+                                                  confirmResponseModel,
+                                              inquiryV5ResponseModel:
+                                                  widget.inquiryV5ResponseModel,
+                                              myAccount: widget.myAccount,
+                                            )));
+                              } else {
+                                await Navigator.pushReplacement(
+                                    (context),
+                                    MaterialPageRoute(
+                                        builder: (context) =>
+                                            WebMainSuccess.sendData(
+                                              confirmResponseModel:
+                                                  confirmResponseModel,
+                                              inquiryV5ResponseModel:
+                                                  widget.inquiryV5ResponseModel,
+                                              myAccount: widget.myAccount,
+                                            )));
+                              }
                             } else {
                               setState(() {
                                 _isCorrectOTP = false;

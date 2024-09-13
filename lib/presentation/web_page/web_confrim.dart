@@ -9,7 +9,11 @@ class WebConfirm extends StatefulWidget {
   InquiryV5ResponseModel inquiryV5ResponseModel;
   String myAccount;
   String identityCode;
-  WebConfirm({required this.inquiryV5ResponseModel,required this.myAccount,required this.identityCode, super.key});
+  WebConfirm(
+      {required this.inquiryV5ResponseModel,
+      required this.myAccount,
+      required this.identityCode,
+      super.key});
 
   @override
   State<WebConfirm> createState() => _WebConfirmState();
@@ -42,11 +46,9 @@ class _WebConfirmState extends State<WebConfirm> {
               ),
               Text(
                 widget.inquiryV5ResponseModel.data!.merchant.name,
-                style: const TextStyle(
-                  fontSize: 18
-                  ),
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 1,
+                style: const TextStyle(fontSize: 18),
+                overflow: TextOverflow.ellipsis,
+                maxLines: 1,
               )
             ],
           ),
@@ -67,15 +69,18 @@ class _WebConfirmState extends State<WebConfirm> {
             RichText(
                 text: TextSpan(
                     text: ConvertFormat.convertCurrency(
-                        widget.inquiryV5ResponseModel.data!.transaction!.originalAmount,
-                        widget.inquiryV5ResponseModel.data!.transaction!.currency),
+                        widget.inquiryV5ResponseModel.data!.transaction!
+                            .originalAmount!,
+                        widget.inquiryV5ResponseModel.data!.transaction!
+                            .currency),
                     style: TextStyle(
                         fontSize: 30,
                         color: CONST.fontColor,
                         fontWeight: FontWeight.bold),
                     children: [
                   TextSpan(
-                      text: ' ${widget.inquiryV5ResponseModel.data!.transaction!.currency}',
+                      text:
+                          ' ${widget.inquiryV5ResponseModel.data!.transaction!.currency}',
                       style: TextStyle(fontSize: 18, color: CONST.fontColor))
                 ]))
           ],
@@ -99,7 +104,7 @@ class _WebConfirmState extends State<WebConfirm> {
                       style: TextStyle(color: CONST.white),
                     ),
                     Text(
-                      "${ConvertFormat.convertCurrency(widget.inquiryV5ResponseModel.data!.transaction!.originalAmount, widget.inquiryV5ResponseModel.data!.transaction!.currency)} ${widget.inquiryV5ResponseModel.data!.transaction!.currency}",
+                      "${ConvertFormat.convertCurrency(widget.inquiryV5ResponseModel.data!.transaction!.originalAmount!, widget.inquiryV5ResponseModel.data!.transaction!.currency)} ${widget.inquiryV5ResponseModel.data!.transaction!.currency}",
                       //"${inquiryV5ResponseModel.data!.transaction!.billAmount} ${inquiryV5ResponseModel.data!.transaction!.currency}",
                       style: TextStyle(color: CONST.white),
                     )
@@ -116,7 +121,7 @@ class _WebConfirmState extends State<WebConfirm> {
                       style: TextStyle(color: CONST.white),
                     ),
                     Text(
-                      "${ConvertFormat.convertCurrency(widget.inquiryV5ResponseModel.data!.transaction!.convenienceFeeAmount, widget.inquiryV5ResponseModel.data!.transaction!.currency)} ${widget.inquiryV5ResponseModel.data!.transaction!.currency}",
+                      "${ConvertFormat.convertCurrency(widget.inquiryV5ResponseModel.data!.transaction!.convenienceFeeAmount!, widget.inquiryV5ResponseModel.data!.transaction!.currency)} ${widget.inquiryV5ResponseModel.data!.transaction!.currency}",
                       style: TextStyle(color: CONST.white),
                     )
                   ],
@@ -141,7 +146,7 @@ class _WebConfirmState extends State<WebConfirm> {
                       ),
                     ),
                     Text(
-                      "${ConvertFormat.convertCurrency(widget.inquiryV5ResponseModel.data!.transaction!.totalAmount, widget.inquiryV5ResponseModel.data!.transaction!.currency)} ${widget.inquiryV5ResponseModel.data!.transaction!.currency}",
+                      "${ConvertFormat.convertCurrency(widget.inquiryV5ResponseModel.data!.transaction!.totalAmount!, widget.inquiryV5ResponseModel.data!.transaction!.currency)} ${widget.inquiryV5ResponseModel.data!.transaction!.currency}",
                       style: TextStyle(
                         color: CONST.white,
                         fontWeight: FontWeight.bold,
@@ -220,8 +225,7 @@ class _WebConfirmState extends State<WebConfirm> {
           return AlertDialog(
               content: Container(
             decoration: BoxDecoration(
-              color: CONST.white,
-              borderRadius: BorderRadius.circular(5)),
+                color: CONST.white, borderRadius: BorderRadius.circular(5)),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -255,7 +259,7 @@ class _WebConfirmState extends State<WebConfirm> {
                       _isSecondBankAccountSelected = false;
                       _isThirdBankAccountSelected = false;
 
-                      widget.myAccount=_controller.text;
+                      widget.myAccount = _controller.text;
                     });
                     Navigator.pop(context);
                   },
@@ -280,7 +284,7 @@ class _WebConfirmState extends State<WebConfirm> {
                       _isSecondBankAccountSelected = true;
                       _isFirstBankAccountSelected = false;
                       _isThirdBankAccountSelected = false;
-                      widget.myAccount=_controller.text;
+                      widget.myAccount = _controller.text;
                     });
                     Navigator.pop(context);
                   },
@@ -305,7 +309,7 @@ class _WebConfirmState extends State<WebConfirm> {
                       _isThirdBankAccountSelected = true;
                       _isFirstBankAccountSelected = false;
                       _isSecondBankAccountSelected = false;
-                      widget.myAccount=_controller.text;
+                      widget.myAccount = _controller.text;
                     });
                     Navigator.pop(context);
                   },
@@ -316,12 +320,12 @@ class _WebConfirmState extends State<WebConfirm> {
         });
   }
 
-
   @override
   void initState() {
     super.initState();
-    widget.myAccount=_controller.text;
+    widget.myAccount = _controller.text;
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

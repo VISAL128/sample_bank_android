@@ -6,17 +6,20 @@ import 'package:deep_link/core/models/confirm_response_model.dart';
 import 'package:deep_link/core/models/inquiry_response_model.dart';
 import 'package:deep_link/core/models/models.dart';
 import 'package:flutter/material.dart';
-import 'package:screenshot/screenshot.dart';
+
 
 class WebSuccess extends StatelessWidget {
-  ScreenshotController screenshotController = ScreenshotController();
 
-   ConfirmV2ResponseModel confirmResponseModel;
-   //InquiryV4ResponseModel inquiryV5ResponseModel;
-   InquiryV5ResponseModel inquiryV5ResponseModel;
-   String myAccount;
-  WebSuccess({required this.confirmResponseModel ,required this.inquiryV5ResponseModel,required this.myAccount,super.key});
 
+  ConfirmV2ResponseModel confirmResponseModel;
+  //InquiryV4ResponseModel inquiryV5ResponseModel;
+  InquiryV5ResponseModel inquiryV5ResponseModel;
+  String myAccount;
+  WebSuccess(
+      {required this.confirmResponseModel,
+      required this.inquiryV5ResponseModel,
+      required this.myAccount,
+      super.key});
 
   _buildLeftSideWidget(BuildContext context) {
     return Column(
@@ -32,9 +35,9 @@ class WebSuccess extends StatelessWidget {
             const SizedBox(
               width: 10,
             ),
-             Text(
+            Text(
               inquiryV5ResponseModel.data!.merchant.name,
-              style:const TextStyle(fontSize: 18),
+              style: const TextStyle(fontSize: 18),
             )
           ],
         ),
@@ -49,14 +52,16 @@ class WebSuccess extends StatelessWidget {
             ),
             RichText(
                 text: TextSpan(
-                    text: '- ${ConvertFormat.convertCurrency(inquiryV5ResponseModel.data!.transaction!.totalAmount, inquiryV5ResponseModel.data!.transaction!.currency)}',
+                    text:
+                        '- ${ConvertFormat.convertCurrency(inquiryV5ResponseModel.data!.transaction!.totalAmount!, inquiryV5ResponseModel.data!.transaction!.currency)}',
                     style: TextStyle(
                         fontSize: 30,
                         color: CONST.fontColor,
                         fontWeight: FontWeight.bold),
                     children: [
                   TextSpan(
-                      text: '  ${inquiryV5ResponseModel.data!.transaction!.currency}',
+                      text:
+                          '  ${inquiryV5ResponseModel.data!.transaction!.currency}',
                       style: TextStyle(fontSize: 18, color: CONST.fontColor))
                 ]))
           ],
@@ -80,7 +85,7 @@ class WebSuccess extends StatelessWidget {
                       style: TextStyle(color: CONST.white),
                     ),
                     Text(
-                      "${ConvertFormat.convertCurrency(inquiryV5ResponseModel.data!.transaction!.originalAmount, inquiryV5ResponseModel.data!.transaction!.currency)}  ${inquiryV5ResponseModel.data!.transaction!.currency}",
+                      "${ConvertFormat.convertCurrency(inquiryV5ResponseModel.data!.transaction!.originalAmount!, inquiryV5ResponseModel.data!.transaction!.currency)}  ${inquiryV5ResponseModel.data!.transaction!.currency}",
                       style: TextStyle(color: CONST.white),
                     )
                   ],
@@ -96,7 +101,7 @@ class WebSuccess extends StatelessWidget {
                       style: TextStyle(color: CONST.white),
                     ),
                     Text(
-                      "${ConvertFormat.convertCurrency(inquiryV5ResponseModel.data!.transaction!.convenienceFeeAmount, inquiryV5ResponseModel.data!.transaction!.currency)}  ${inquiryV5ResponseModel.data!.transaction!.currency}",
+                      "${ConvertFormat.convertCurrency(inquiryV5ResponseModel.data!.transaction!.convenienceFeeAmount!, inquiryV5ResponseModel.data!.transaction!.currency)}  ${inquiryV5ResponseModel.data!.transaction!.currency}",
                       style: TextStyle(color: CONST.white),
                     )
                   ],
@@ -121,7 +126,7 @@ class WebSuccess extends StatelessWidget {
                       ),
                     ),
                     Text(
-                     "${ConvertFormat.convertCurrency(inquiryV5ResponseModel.data!.transaction!.totalAmount, inquiryV5ResponseModel.data!.transaction!.currency)}  ${inquiryV5ResponseModel.data!.transaction!.currency}",
+                      "${ConvertFormat.convertCurrency(inquiryV5ResponseModel.data!.transaction!.totalAmount!, inquiryV5ResponseModel.data!.transaction!.currency)}  ${inquiryV5ResponseModel.data!.transaction!.currency}",
                       style: TextStyle(
                         color: CONST.white,
                         fontWeight: FontWeight.bold,
@@ -176,7 +181,8 @@ class WebSuccess extends StatelessWidget {
                 style: TextStyle(color: CONST.fontColor),
               ),
               SelectableText(
-                ConvertFormat.convertDateTimeToString(confirmResponseModel.data.paidDate),
+                ConvertFormat.convertDateTimeToString(
+                    confirmResponseModel.data.paidDate),
                 style: TextStyle(color: CONST.fontColor),
               )
             ],
@@ -201,7 +207,7 @@ class WebSuccess extends StatelessWidget {
                 confirmResponseModel.data.refNo,
                 style: TextStyle(
                   color: CONST.fontColor,
-                  ),
+                ),
               )
             ],
           ),
@@ -289,8 +295,8 @@ class WebSuccess extends StatelessWidget {
                     color: CONST.fontColor, fontWeight: FontWeight.bold),
               ),
               SelectableText(
-                 "${ConvertFormat.convertCurrency(confirmResponseModel.data.totalAmount, confirmResponseModel.data.currency)}  ${confirmResponseModel.data.currency}",
-                  style: TextStyle(
+                "${ConvertFormat.convertCurrency(confirmResponseModel.data.totalAmount, confirmResponseModel.data.currency)}  ${confirmResponseModel.data.currency}",
+                style: TextStyle(
                     color: CONST.fontColor, fontWeight: FontWeight.bold),
               )
             ],
@@ -374,16 +380,12 @@ class WebSuccess extends StatelessWidget {
                     left: 20, right: 20, top: 10, bottom: 10),
                 decoration: BoxDecoration(
                     color: CONST.white, borderRadius: BorderRadius.circular(5)),
-                child: 
-                
-                
-                Row(
+                child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
                     _buildLeftSideWidget(context),
-                    
-                   
+
                     const VerticalDivider(
                       thickness: 1,
                     ),
