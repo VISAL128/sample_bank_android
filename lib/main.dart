@@ -1,6 +1,7 @@
 // ignore_for_file: depend_on_referenced_packages
 
 import 'package:deep_link/presentation/screens/checkout_screen.dart';
+import 'package:deep_link/presentation/screens/direct_debit/subscription_screen.dart';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -27,27 +28,28 @@ final router = GoRouter(
     GoRoute(
       path: '/',
       builder: (_, __) {
-        return Scaffold(
-          appBar: AppBar(actions: [
-            Container(
-                padding: const EdgeInsets.only(right: 10),
-                alignment: Alignment.centerRight,
-                child: FutureBuilder<PackageInfo>(
-                  future: PackageInfo.fromPlatform(),
-                  builder: (context, snapshot) {
-                    if (snapshot.data != null) {
-                      var packageInfo = snapshot.data!;
-                      return Text(
-                          "V${packageInfo.version}.${packageInfo.buildNumber}");
-                    }
-                    return const Text("V1.0.0.0");
-                  },
-                ))
-          ], title: const Text('Home Screen')),
-          body: const Center(
-            child: Text("Welcome to Home Screen"),
-          ),
-        );
+        return SubscriptionScreen(subscriptionId: '2');
+        // return Scaffold(
+        //   appBar: AppBar(actions: [
+        //     Container(
+        //         padding: const EdgeInsets.only(right: 10),
+        //         alignment: Alignment.centerRight,
+        //         child: FutureBuilder<PackageInfo>(
+        //           future: PackageInfo.fromPlatform(),
+        //           builder: (context, snapshot) {
+        //             if (snapshot.data != null) {
+        //               var packageInfo = snapshot.data!;
+        //               return Text(
+        //                   "V${packageInfo.version}.${packageInfo.buildNumber}");
+        //             }
+        //             return const Text("V1.0.0.0");
+        //           },
+        //         ))
+        //   ], title: const Text('Home Screen')),
+        //   body: const Center(
+        //     child: Text("Welcome to Home Screen"),
+        //   ),
+        // );
       },
     ),
     GoRoute(
@@ -56,6 +58,15 @@ final router = GoRouter(
         String id = state.pathParameters["id"].toString();
         return MobileConfirmScreen(
           id,
+        );
+      },
+    ),
+    GoRoute(
+      path: '/subscribe/:id',
+      builder: (_, state) {
+        String id = state.pathParameters["id"].toString();
+        return SubscriptionScreen(
+          subscriptionId: id,
         );
       },
     ),

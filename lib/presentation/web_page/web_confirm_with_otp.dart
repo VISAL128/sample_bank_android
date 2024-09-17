@@ -8,6 +8,7 @@ import 'package:deep_link/presentation/web_page/main_responsive/web_main_not_suc
 import 'package:deep_link/presentation/web_page/main_responsive/web_main_success.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+// ignore: depend_on_referenced_packages
 import 'package:uuid/uuid.dart';
 
 // ignore: must_be_immutable
