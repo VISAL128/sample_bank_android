@@ -28,28 +28,27 @@ final router = GoRouter(
     GoRoute(
       path: '/',
       builder: (_, __) {
-        return SubscriptionScreen(subscriptionId: '2');
-        // return Scaffold(
-        //   appBar: AppBar(actions: [
-        //     Container(
-        //         padding: const EdgeInsets.only(right: 10),
-        //         alignment: Alignment.centerRight,
-        //         child: FutureBuilder<PackageInfo>(
-        //           future: PackageInfo.fromPlatform(),
-        //           builder: (context, snapshot) {
-        //             if (snapshot.data != null) {
-        //               var packageInfo = snapshot.data!;
-        //               return Text(
-        //                   "V${packageInfo.version}.${packageInfo.buildNumber}");
-        //             }
-        //             return const Text("V1.0.0.0");
-        //           },
-        //         ))
-        //   ], title: const Text('Home Screen')),
-        //   body: const Center(
-        //     child: Text("Welcome to Home Screen"),
-        //   ),
-        // );
+        return Scaffold(
+          appBar: AppBar(actions: [
+            Container(
+                padding: const EdgeInsets.only(right: 10),
+                alignment: Alignment.centerRight,
+                child: FutureBuilder<PackageInfo>(
+                  future: PackageInfo.fromPlatform(),
+                  builder: (context, snapshot) {
+                    if (snapshot.data != null) {
+                      var packageInfo = snapshot.data!;
+                      return Text(
+                          "V${packageInfo.version}.${packageInfo.buildNumber}");
+                    }
+                    return const Text("V1.0.0.0");
+                  },
+                ))
+          ], title: const Text('Home Screen')),
+          body: const Center(
+            child: Text("Welcome to Home Screen"),
+          ),
+        );
       },
     ),
     GoRoute(
@@ -62,11 +61,13 @@ final router = GoRouter(
       },
     ),
     GoRoute(
-      path: '/subscribe/:id',
+      path: '/subscribe/:billerCode/:subscribeNo',
       builder: (_, state) {
-        String id = state.pathParameters["id"].toString();
+        final billerCode = state.pathParameters["billerCode"].toString();
+        final subscribeNo = state.pathParameters["subscribeNo"].toString();
         return SubscriptionScreen(
-          subscriptionId: id,
+          subscriptionNo: subscribeNo,
+          billerCode: billerCode,
         );
       },
     ),

@@ -394,8 +394,8 @@ class _MobileSuccessScreenState extends State<MobileSuccessScreen> {
 
                                   var url = widget.inquiryV5ResponseModel.data!
                                       .url.returnUrl;
-                                  if (url.isEmpty) {
-                                    url = "https://deeplink-sample.bill24.io/";
+                                  if (url.isEmpty || url == null) {
+                                    url = "https://deeplink-sample2.bill24.io/success";
                                   }
                                   launchUrl(Uri.parse(url),
                                       mode: LaunchMode.externalApplication);

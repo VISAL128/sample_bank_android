@@ -17,7 +17,7 @@ class CONST {
 }
 
 class URLBankAPI {
-  static const baseUrl = "https://demo.bill24.io:23045";
+  static const baseUrl = "https://staging.bill24.io:22045";
   static const inquiryV4Url = "/transaction/inquiryV4";
   static const inquiryV5Url = "/transaction/inquiryV5";
   static const submitV2Url = "/transaction/submitV2";

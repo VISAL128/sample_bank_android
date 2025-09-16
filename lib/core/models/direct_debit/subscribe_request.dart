@@ -1,34 +1,13 @@
 class SubscribeRequest {
-  final String billerCode;
-  final String refNo;
+  final int accountId;
+  final String subscriptionNo;
   final String subscribeRef;
-  final String type;
-  final String subscribeDate;
-  final List<Detail> details;
+  final String billerCode;
 
   SubscribeRequest({
-    required this.billerCode,
-    required this.refNo,
+    required this.accountId,
+    required this.subscriptionNo,
     required this.subscribeRef,
-    required this.type,
-    required this.subscribeDate,
-    required this.details,
+    required this.billerCode,
   });
-}
-
-class Detail {
-  final String consumerCode;
-  final String subscribeToken;
-
-  Detail({
-    required this.consumerCode,
-    required this.subscribeToken,
-  });
-
-  Map<String, dynamic> toJson() {
-    return {
-      'consumer_code': consumerCode,
-      'subscribe_token': subscribeToken,
-    };
-  }
 }

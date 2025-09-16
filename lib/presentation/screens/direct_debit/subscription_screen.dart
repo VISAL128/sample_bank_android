@@ -1,11 +1,8 @@
 import 'package:deep_link/core/api/direct_debit/request_api.dart';
-import 'package:deep_link/core/helper/date_time_format.dart';
-import 'package:deep_link/core/models/direct_debit/generate_subscribe_token_request.dart';
 import 'package:deep_link/core/models/direct_debit/get_consumer_account.dart';
-import 'package:deep_link/core/models/direct_debit/get_subscription_detail_respone.dart';
-import 'package:deep_link/core/models/direct_debit/get_subscritption_request.dart';
 import 'package:deep_link/core/models/direct_debit/subscribe_request.dart';
 import 'package:deep_link/core/models/direct_debit/subscribe_response.dart';
+
 import 'package:deep_link/core/provider/direct_debit_provider.dart';
 import 'package:deep_link/presentation/widgets/account_item.dart';
 import 'package:flutter/material.dart';
@@ -14,10 +11,11 @@ import 'package:universal_platform/universal_platform.dart';
 
 // ignore: must_be_immutable
 class SubscriptionScreen extends StatefulWidget {
-  final String subscriptionId;
-  SubscriptionScreen({super.key, required this.subscriptionId});
+  final String subscriptionNo;
+  final String billerCode;
+  SubscriptionScreen(
+      {super.key, required this.subscriptionNo, required this.billerCode});
 
-  late String billerCode;
   late String consumerCode;
   late String refNo;
   late String subscribeDate;
@@ -28,227 +26,172 @@ class SubscriptionScreen extends StatefulWidget {
 }
 
 class _SubscriptionScreenState extends State<SubscriptionScreen> {
-  Future<GetSubscriptionDetail?>? subscriptionDetailFuture;
-  Future<ConsumerAccount?>? consumerAccount;
+  Future<List<BankAccount>>? consumerAccount;
 
   @override
   void initState() {
     super.initState();
-    subscriptionDetailFuture = getDetail();
-    consumerAccount = getConsumerAccountAsync();
+    //subscriptionDetailFuture = getDetail();
+    consumerAccount = getBankAccountAsync();
   }
 
-  Future<GetSubscriptionDetail?> getDetail() async {
-    final model =
-        GetSubscritptionRequest(subscriptionNo: widget.subscriptionId);
-    return await getSubscriptionDetailAsync(model);
-  }
+  // Future<GetSubscriptionDetail?> getDetail() async {
+  //   final model =
+  //       GetSubscritptionRequest(subscriptionNo: widget.subscriptionId);
+  //   return await getSubscriptionDetailAsync(model);
+  // }
 
-  Future<ConsumerAccount?> getConsumerAccount() async {
-    return await getConsumerAccountAsync();
+  Future<List<BankAccount>> getConsumerAccount() async {
+    return await getBankAccountAsync();
   }
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<GetSubscriptionDetail?>(
-      future: subscriptionDetailFuture,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Dialog(
-            backgroundColor: Colors.transparent,
-            child: Center(
-              child: CircularProgressIndicator(),
-            ),
-          );
-        } else if (snapshot.hasError) {
-          return Scaffold(
-            appBar: AppBar(
-              title: const Text('Error'),
-            ),
-            body: Center(
-              child: Text('Error: ${snapshot.error}'),
-            ),
-          );
-        } else if (!snapshot.hasData || snapshot.data == null) {
-          return Scaffold(
-            appBar: AppBar(
-              title: const Text('No Data'),
-            ),
-            body: const Center(
-              child: Text('No subscription details available.'),
-            ),
-          );
-        }
-
-        final detail = snapshot.data!;
-        return Scaffold(
-          appBar: AppBar(
-            elevation: 1,
-            title: Text('${detail.data.billerName} - Auto Direct Debit'),
-          ),
-          body: ChangeNotifierProvider(
-            create: (_) => DirectDebitProvider(),
-            child: Consumer<DirectDebitProvider>(
-              builder: (context, provider, child) {
-                return Container(
-                  padding: const EdgeInsets.all(20),
-                  child: Column(
-                    children: [
-                      _buildHeader(detail),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      const Text(
-                        'Select your account to make auto payment',
-                        style: TextStyle(fontSize: 14),
-                      ),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      Expanded(
-                        child: FutureBuilder(
-                            future: consumerAccount,
-                            builder: (context, snapshot) {
-                              if (snapshot.connectionState ==
-                                  ConnectionState.waiting) {
-                                return const Center(
-                                  child: CircularProgressIndicator(),
-                                );
-                              } else {
-                                var account = snapshot.data!.data;
-                                widget.billerCode = detail.data.billerCode;
-                                widget.consumerCode =
-                                    detail.data.consumers[0].consumerCode;
-                                return UniversalPlatform.isWeb
-                                    ? Align(
-                                        alignment: Alignment.topCenter,
-                                        child: Container(
-                                            padding: const EdgeInsets.all(20.0),
-                                            decoration: BoxDecoration(
-                                                color: Colors.white54,
-                                                borderRadius:
-                                                    BorderRadius.circular(8.0),
-                                                boxShadow: [
-                                                  BoxShadow(
-                                                      color: Colors.black
-                                                          .withOpacity(0.2),
-                                                      blurRadius: 2,
-                                                      offset:
-                                                          const Offset(0, 2))
-                                                ]),
-                                            height: 680,
-                                            width: 450,
-                                            child: _buildBankAccount(
-                                                account, provider)))
-                                    : _buildBankAccount(account, provider);
-                              }
-                            }),
-                      ),
-                      const SizedBox(
-                        height: 15,
-                      ),
-                      IgnorePointer(
-                        ignoring: provider.isIgnore,
-                        child: SafeArea(
-                          child: SizedBox(
-                            height: 45,
-                            width: 150,
-                            child: ElevatedButton(
-                              style: ButtonStyle(
-                                backgroundColor: WidgetStatePropertyAll(
-                                  provider.isIgnore
-                                      ? Colors.blueAccent.withOpacity(0.7)
-                                      : Colors.blueAccent,
-                                ),
-                                foregroundColor: WidgetStatePropertyAll(
-                                  provider.isIgnore
-                                      ? Colors.white.withOpacity(0.7)
-                                      : Colors.white,
-                                ),
-                                shape: WidgetStatePropertyAll(
-                                  RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(8.0),
-                                  ),
-                                ),
+    return Scaffold(
+      appBar: AppBar(
+        elevation: 1,
+        title: const Text('Auto Direct Debit'),
+      ),
+      body: ChangeNotifierProvider(
+        create: (_) => DirectDebitProvider(),
+        child: Consumer<DirectDebitProvider>(
+          builder: (context, provider, child) {
+            return Container(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                children: [
+                  _buildHeader(),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  const Text(
+                    'Select your account to make auto payment',
+                    style: TextStyle(fontSize: 14),
+                  ),
+                  const SizedBox(
+                    height: 20,
+                  ),
+                  Expanded(
+                    child: FutureBuilder(
+                        future: consumerAccount,
+                        builder: (context, snapshot) {
+                          if (snapshot.connectionState ==
+                              ConnectionState.waiting) {
+                            return const Center(
+                              child: CircularProgressIndicator(),
+                            );
+                          } else if (snapshot.hasError ||
+                              snapshot.data == null) {
+                            return Container(
+                              alignment: Alignment.center,
+                              child: const Text("No Data Found"),
+                            );
+                          } else {
+                            return UniversalPlatform.isWeb
+                                ? Align(
+                                    alignment: Alignment.topCenter,
+                                    child: Container(
+                                        padding: const EdgeInsets.all(20.0),
+                                        decoration: BoxDecoration(
+                                            color: Colors.white54,
+                                            borderRadius:
+                                                BorderRadius.circular(8.0),
+                                            boxShadow: [
+                                              BoxShadow(
+                                                  color: Colors.black
+                                                      .withOpacity(0.2),
+                                                  blurRadius: 2,
+                                                  offset: const Offset(0, 2))
+                                            ]),
+                                        height: 680,
+                                        width: 450,
+                                        child: _buildBankAccount(
+                                            snapshot.data!, provider)))
+                                : _buildBankAccount(snapshot.data!, provider);
+                          }
+                        }),
+                  ),
+                  const SizedBox(
+                    height: 15,
+                  ),
+                  IgnorePointer(
+                    ignoring: provider.isIgnore,
+                    child: SafeArea(
+                      child: SizedBox(
+                        height: 45,
+                        width: 150,
+                        child: ElevatedButton(
+                          style: ButtonStyle(
+                            backgroundColor: MaterialStatePropertyAll(
+                              provider.isIgnore
+                                  ? Colors.blueAccent.withOpacity(0.7)
+                                  : Colors.blueAccent,
+                            ),
+                            foregroundColor: MaterialStatePropertyAll(
+                              provider.isIgnore
+                                  ? Colors.white.withOpacity(0.7)
+                                  : Colors.white,
+                            ),
+                            shape: MaterialStatePropertyAll(
+                              RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8.0),
                               ),
-                              onPressed: () async {
-                                var subscribeDate = dateTimeFormat();
-                                var model = GenerateSubscribeTokenRequest(
-                                    billerCode: widget.billerCode,
-                                    consumerCode: widget.consumerCode,
-                                    refNo: widget.refNo,
-                                    subscribeDate: subscribeDate);
-
-                                var generateTokenResponse =
-                                    await generateTokenAsync(model);
-
-                                debugPrint(generateTokenResponse!.code);
-
-                                var detailModel = [
-                                  Detail(
-                                      consumerCode: widget.consumerCode,
-                                      subscribeToken:
-                                          generateTokenResponse.data.token)
-                                ];
-
-                                var subscribeModel = SubscribeRequest(
-                                    billerCode: widget.billerCode,
-                                    refNo: widget.refNo,
-                                    subscribeRef: widget.subscriptionId,
-                                    type: 'biller',
-                                    subscribeDate: subscribeDate,
-                                    details: detailModel);
-
-                                SubscribeResponse? response;
-                                try {
-                                  setState(() {
-                                    widget.isLoading = true;
-                                  });
-                                  response =
-                                      await subscribeAsync(subscribeModel);
-                                } catch (ex) {
-                                  debugPrint(ex.toString());
-                                } finally {
-                                  debugPrint("Succcess");
-                                  setState(() {
-                                    widget.isLoading = false;
-                                  });
-                                }
-                                _buildDialog(
-                                    // ignore: use_build_context_synchronously
-                                    context,
-                                    widget.isLoading,
-                                    response!.messageKh);
-                              },
-                              child: widget.isLoading
-                                  ? const SizedBox(
-                                      width: 24,
-                                      height: 24,
-                                      child: Center(
-                                          child: CircularProgressIndicator(
-                                        color: Colors.white,
-                                        strokeWidth: 2,
-                                      )))
-                                  : const Text(
-                                      'Continue',
-                                      style: TextStyle(color: Colors.white),
-                                    ),
                             ),
                           ),
+                          onPressed: () async {
+                            var subRequest = SubscribeRequest(
+                                accountId: provider.accountId,
+                                subscriptionNo: widget.subscriptionNo,
+                                subscribeRef: widget.subscriptionNo,
+                                billerCode: widget.billerCode);
+
+                            SubscribeResponse? resp;
+
+                            try {
+                              setState(() {
+                                widget.isLoading = true;
+                              });
+                              resp = await subscribeAsync(subRequest);
+                            } catch (ex) {
+                              debugPrint(ex.toString());
+                            } finally {
+                              setState(() {
+                                widget.isLoading = false;
+
+                                debugPrint(resp!.message);
+                                _buildDialog(
+                                    context, widget.isLoading, resp.message);
+                              });
+                            }
+                          },
+                          child: widget.isLoading
+                              ? const SizedBox(
+                                  width: 24,
+                                  height: 24,
+                                  child: Center(
+                                      child: CircularProgressIndicator(
+                                    color: Colors.white,
+                                    strokeWidth: 2,
+                                  )))
+                              : const Text(
+                                  'Continue',
+                                  style: TextStyle(color: Colors.white),
+                                ),
                         ),
                       ),
-                    ],
+                    ),
                   ),
-                );
-              },
-            ),
-          ),
-        );
-      },
+                ],
+              ),
+            );
+          },
+        ),
+      ),
     );
   }
 
-  Widget _buildBankAccount(List<Datum> account, DirectDebitProvider provider) {
+  Widget _buildBankAccount(
+      List<BankAccount> account, DirectDebitProvider provider) {
     return ListView.builder(
       shrinkWrap: true,
       itemCount: account.length,
@@ -256,7 +199,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
         widget.refNo = account[index].accountNumber;
         return GestureDetector(
           onTap: () {
-            provider.onSelectedItem(index);
+            provider.onSelectedItem(index, account[index].id);
           },
           child: AccountItem(
             color: provider.selectedIndex == index
@@ -270,7 +213,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
     );
   }
 
-  Widget _buildHeader(GetSubscriptionDetail model) {
+  Widget _buildHeader() {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -281,17 +224,20 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
             height: 50,
             color: Colors.white,
             child: Image.network(
-              model.data.billerLogo,
+              'https://d29jfpodya3rmu.cloudfront.net/static/images/b24_logo.png',
               filterQuality: FilterQuality.high,
               fit: BoxFit.contain,
+              errorBuilder: (context, obj, stac) {
+                return const SizedBox.shrink();
+              },
             ),
           ),
         ),
         const SizedBox(width: 10),
-        Column(
+        const Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('${model.data.billerName} - Auto Direct Debit'),
+            Text('Auto Direct Debit'),
           ],
         ),
       ],
@@ -309,7 +255,12 @@ _buildDialog(BuildContext context, bool loading, String message) {
             alignment: Alignment.center,
             width: 60,
             height: 80,
-            child: loading ? const CircularProgressIndicator() : Text(message),
+            child: loading
+                ? const CircularProgressIndicator()
+                : Text(
+                    message,
+                    textAlign: TextAlign.center,
+                  ),
           ),
         );
       });
